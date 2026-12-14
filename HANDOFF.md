@@ -6,8 +6,10 @@ https://github.com/DnaMes/penpop/issues
 
 ## Current version
 
-- **0.9.0** (`versionCode` 900), tagged `v0.9.0`, the first public release. It
-  ships as a signed APK on the GitHub release page. There is no store release.
+- **0.9.1** (`versionCode` 901), tagged `v0.9.1`: fixes found by the release QA of
+  0.9.0 (issues #3 to #8 of this repository). It ships as a signed APK on the
+  GitHub release page. There is no store release.
+- **0.9.0** (`versionCode` 900), tagged `v0.9.0`, the first public release.
 - The repository was published fresh with 0.9.0. Earlier versions (0.1 to 0.8.1)
   were developed in a private repository that is not published.
 

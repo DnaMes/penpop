@@ -10,6 +10,8 @@ file in this label, is in English.
 
 ## [Unreleased]
 
+## [0.9.1] — 2026-12-14
+
 ### Fixed
 
 - The smoothing label in the brush menu read "Off (0%%)" and "Maximum (100%%)"; it now shows a single percent sign. (#3)

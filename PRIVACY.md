@@ -75,7 +75,7 @@ element at all — no internet, no camera, no microphone, no storage. (Until
 2026-11-03 it declared `WRITE_EXTERNAL_STORAGE` capped at `maxSdkVersion="28"`;
 with a minimum of Android 10 that could never apply, so it was removed.)
 
-Verified against the built **release** APK of 0.9.0 with `aapt2 dump permissions`,
+Verified against the built **release** APK of 0.9.1 with `aapt2 dump permissions`,
 which lists only the entry described below:
 
 ```sh

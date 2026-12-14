@@ -44,7 +44,7 @@ Screenshots show the 0.9.0 release build; the interface is shown in English.
 
 ## Status
 
-Version 0.9.0 is the first public release. What changed is in
+Version 0.9.1 is the current release; 0.9.0 was the first public one. What changed is in
 [CHANGELOG.md](CHANGELOG.md), and open items are in [HANDOFF.md](HANDOFF.md).
 
 ## Manual
