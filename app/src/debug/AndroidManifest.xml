@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Diagnostic screens, registered in debug builds only.
+
+  They are development tools — a stylus probe and a top-bar reproduction — with no
+  intent filter and no reason to be reachable from another app. Declared
+  exported="true" in the main manifest they shipped in the release APK, where any
+  app on the tablet could start them. Launch them with
+  `adb shell am start -n com.erdlabs.penpop/.probe.StylusProbeActivity`.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity
+            android:name=".probe.StylusProbeActivity"
+            android:exported="true"
+            android:label="Stylus Probe" />
+
+        <activity
+            android:name=".probe.TopBarProbeActivity"
+            android:exported="true"
+            android:label="TopBar Probe" />
+    </application>
+</manifest>

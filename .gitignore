@@ -1,0 +1,20 @@
+/.superpowers/
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+build/
+/captures
+.externalNativeBuild
+.cxx
+.claude/
+
+# Serena MCP server cache — machine-local, never shared
+.serena/
+
+# Kotlin compiler session files, recreated by every build.
+.kotlin/
+
+# Local git hooks (the label identity guard) are installed per checkout, not shipped.
+.githooks/

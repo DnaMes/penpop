@@ -1,0 +1,35 @@
+# Project status: PenPop
+
+Read this first, then `AGENTS.md` (rules and commands) and `CHANGELOG.md` (what
+changed for the person using the app). Issues are on GitHub:
+https://github.com/DnaMes/penpop/issues
+
+## Current version
+
+- **0.9.0** (`versionCode` 900), tagged `v0.9.0`, the first public release. It
+  ships as a signed APK on the GitHub release page. There is no store release.
+- The repository was published fresh with 0.9.0. Earlier versions (0.1 to 0.8.1)
+  were developed in a private repository that is not published.
+
+## Issue numbers
+
+References such as `#25` in code comments, tests, `CHANGELOG.md` and the docs that
+predate 0.9.0 point to the earlier private tracker, not to issues in this
+repository. Issues of this repository are linked by their full URL where it
+matters.
+
+## Known open work
+
+- **Palm rejection with a child's grip**. The thresholds were measured
+  with an adult hand. It needs a test with a child before it can be called done.
+- **Layer delete in pro mode** has no confirmation.
+- **Layer names** are stored in German in the drawing's manifest.
+- **Gallery** has no delete yet. `Alles löschen` clears the open drawing only,
+  and the clear can be undone.
+- **Physical Android 16 devices**: the adaptive layout was checked on emulators
+  (API 33, and a headless API 36), not yet on a physical Android 16 device.
+
+## Verification of the current state
+
+Run `scripts/check.sh` (see `AGENTS.md`). The unit suite and the device suite
+report their own counts; do not copy a count from here without running it.

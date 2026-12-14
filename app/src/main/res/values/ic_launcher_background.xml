@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- PenPop icon backdrop: the near-white shared with the splash backdrop (colors.xml). -->
+    <color name="ic_launcher_background">#FFFBFAFA</color>
+</resources>

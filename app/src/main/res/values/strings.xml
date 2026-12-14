@@ -1,0 +1,457 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  English is the template. Every key is added here first, then to
+  values-de/strings.xml in the same change — a key present in one file and
+  missing from the other is a bug, and scripts/preflight.sh fails on it.
+
+  What does NOT belong here: log messages, exception text, file and directory
+  names, JSON keys, and anything persisted or compared as a value. Layer names
+  in particular (`Layer(name = "Farbe")` in document/Drawing.kt) are written to
+  manifest.json — translating those would rename them inside every drawing
+  already saved.
+
+  Brand names are resources but not translations: "PenPop" and "ERDLABS" carry
+  the same value in both files, so a translator sees them and leaves them
+  alone, rather than a future contributor finding them inline and "fixing" it.
+-->
+<resources>
+    <string name="app_name">PenPop</string>
+    <string name="brand_name">ERDLABS</string>
+
+    <!-- Actions, shared wherever the same word means the same thing. -->
+    <string name="action_close">Close</string>
+
+    <!-- Top bar. These double as tooltips and as the accessibility label, so
+         they are read aloud as well as shown — full words, not abbreviations. -->
+    <string name="topbar_undo">Back</string>
+    <string name="topbar_redo">Forward</string>
+    <string name="topbar_new">New</string>
+    <string name="topbar_clear">Clear everything</string>
+    <string name="topbar_export">Save picture</string>
+    <string name="topbar_reference">Template</string>
+    <string name="topbar_gallery">Pictures</string>
+    <string name="topbar_lock_paper">Lock paper</string>
+    <string name="topbar_unlock_paper">Unlock paper</string>
+    <string name="topbar_settings">Settings</string>
+    <!-- Long-press help: one plain sentence per control, shown under its name.
+         Written for someone who does not know what the icon means. -->
+    <string name="settings_hide_menus_while_drawing">Hide the menus while drawing</string>
+    <string name="tip_undo">Takes back your last stroke. Tap again to go back further.</string>
+    <string name="tip_redo">Puts back what you just took back.</string>
+    <string name="tip_new">Starts a new empty picture. The one you were drawing is kept in Pictures.</string>
+    <string name="tip_clear">Wipes everything off the current picture. You will be asked to confirm first.</string>
+    <string name="tip_export">Saves the picture to the gallery of this tablet, or shares it with another app.</string>
+    <string name="tip_reference">Puts a template or a photo behind your drawing so you can trace it. It cannot be painted over by accident.</string>
+    <string name="tip_gallery">Shows all your saved pictures. Tap one to keep drawing on it.</string>
+    <string name="tip_lock_paper">Hides menus for distraction-free drawing. Swipe down from the top to show menus again.</string>
+    <string name="tip_unlock_paper">Shows menus permanently again.</string>
+    <string name="notice_canvas_locked">Paper locked. Swipe down from top to show menus.</string>
+    <string name="tip_settings">Options for grown-ups: pen pressure, zoom, paper colour, which tools to show.</string>
+    <string name="tip_reset_zoom">You have zoomed in. Tap to see the whole picture again.</string>
+    <string name="tip_theme">Switches the whole app between a light and a dark look.</string>
+    <string name="tip_eraser">Rubs out parts of your drawing. Draw over what should go.</string>
+    <string name="tip_fill">Paint bucket: tap an enclosed area to fill it with the current colour.</string>
+    <string name="tip_eyedropper">Tap a spot in the picture to pick up its colour. Your last tool comes back by itself.</string>
+    <string name="tip_recolour">Tap a colour in the picture and it becomes the colour you chose. Everything painted in that colour changes at once.</string>
+    <string name="tip_brush_more">How thick the line is, how strong the colour, and how much the line is smoothed out.</string>
+    <string name="tip_line">Drag on the picture to draw a straight line.</string>
+    <string name="tip_rectangle">Drag on the picture to draw a rectangle.</string>
+    <string name="tip_circle">Drag on the picture to draw a circle or an oval.</string>
+    <string name="tip_snapping">Straightens lines, and evens out rectangles and circles.</string>
+    <string name="rail_point_snap_on">Snap to points: on</string>
+    <string name="rail_point_snap_off">Snap to points: off</string>
+    <string name="tip_point_snap">New lines and shapes catch on the ends and corners of what you already drew, so you can join them.</string>
+    <string name="rail_symmetry_on">Mirror drawing: on</string>
+    <string name="rail_symmetry_off">Mirror drawing: off</string>
+    <string name="tip_symmetry">Everything you draw is copied to the other side of the page, like a butterfly\'s wings.</string>
+    <string name="tip_brush_settings">Choose the brush type (pen, paintbrush, pencil, charcoal, fountain pen) and how see-through the colour is.</string>
+    <string name="tip_more_colours">Opens all colours, so you can pick or mix exactly the one you want.</string>
+    <string name="tip_shapes">Opens a small menu: draw a straight line, a rectangle or a circle.</string>
+    <string name="topbar_reset_zoom">Show the whole picture</string>
+    <!-- %1$d is the zoom level. %% is a literal percent sign. -->
+    <string name="topbar_zoom_percent">%1$d %%</string>
+
+    <!-- Settings. Two sections, both open: the child's half and the adult's.
+         Where a setting names a tool, the top bar's key is reused rather than
+         duplicated — the same control must not be called two things. -->
+    <string name="settings_done">Done</string>
+    <string name="settings_for_you">For you</string>
+    <string name="settings_theme">Light or dark</string>
+    <string name="settings_paper_colour">Paper colour</string>
+    <string name="settings_for_adults">For grown-ups</string>
+    <string name="settings_zoom">Zoom with two fingers</string>
+    <string name="settings_pressure">Use pen pressure</string>
+    <string name="settings_palm_rejection">Ignore a hand resting on the screen</string>
+    <string name="settings_lock_mode">Pin the app on screen (unpin with the system gesture)</string>
+    <string name="settings_pro_mode">Pro mode: layers</string>
+    <string name="topbar_layers">Layers</string>
+    <string name="tip_layers">Add, hide and stack layers, and choose which one you draw on.</string>
+    <string name="layers_title">Layers</string>
+    <string name="layers_hint">Strokes go to the layer you tick. Colour fills always go to the colour layer.</string>
+    <string name="layers_add">Add a layer (%1$d of %2$d)</string>
+    <string name="layer_move_up">Move %1$s up</string>
+    <string name="layer_move_down">Move %1$s down</string>
+    <string name="layer_delete">Delete %1$s</string>
+    <string name="layer_default_name">Layer %1$d</string>
+    <string name="layer_role_reference">Reference image</string>
+    <string name="layer_role_colour">Colour</string>
+    <string name="layer_role_lines">Lines</string>
+    <string name="layer_role_text">Words</string>
+    <string name="layer_draw_here">Draw on %1$s</string>
+    <string name="layer_visible">Show %1$s</string>
+    <!-- %1$d is the smoothing level as a percentage. -->
+    <string name="settings_stabilisation">Smoothing: %1$d %%</string>
+    <string name="settings_show_tools">Show tools</string>
+    <string name="settings_tool_shapes">Shapes</string>
+    <string name="settings_rotate">Turn the picture</string>
+    <!-- %1$s is the app name, not translated. -->
+    <string name="settings_about">About %1$s</string>
+    <string name="settings_reset">Reset everything</string>
+    <string name="settings_reset_title">Reset everything?</string>
+    <string name="settings_reset_body">Every picture will be deleted and every setting put back to the start — including the app\'s colour, so it will be light again afterwards. This cannot be undone.</string>
+    <string name="settings_reset_confirm">Yes, delete everything</string>
+    <string name="action_cancel">Cancel</string>
+
+    <!-- Paper colours, as the settings screen names them. -->
+    <string name="paper_white">White</string>
+    <string name="paper_cream">Cream</string>
+    <string name="paper_blue">Blue</string>
+    <string name="settings_paper_pattern">Paper pattern</string>
+    <string name="pattern_none">Plain</string>
+    <string name="pattern_lines">Lines</string>
+    <string name="pattern_squares">Squares</string>
+    <string name="pattern_big_squares">Big squares</string>
+    <string name="pattern_dots">Dots</string>
+    <string name="pattern_triangles">Triangles</string>
+
+    <!-- Tools, on the rail. Each is a label, a tooltip and an accessibility
+         name at once, so they are read aloud as well as shown. -->
+    <string name="tool_eraser">Rubber</string>
+    <string name="tool_fill">Fill</string>
+    <string name="tool_eyedropper">Pick colour</string>
+    <string name="tool_recolour">Swap colour</string>
+    <string name="tool_colour_tools">Colour tools</string>
+    <string name="tip_colour_tools">Pick a colour from the picture, or swap one colour in it for another.</string>
+    <string name="brush_more">Size, opacity, smoothing</string>
+    <!-- Text tool: tap the picture, type, choose a size, confirm. -->
+    <string name="tool_text">Text</string>
+    <string name="tip_text">Tap the picture, type a word and confirm. Choose from four sizes. The word takes the colour you are drawing with.</string>
+    <string name="text_size_small">Small text</string>
+    <string name="text_size_medium">Medium text</string>
+    <string name="text_size_large">Large text</string>
+    <string name="text_size_huge">Huge text</string>
+    <string name="text_confirm">Place the text</string>
+    <string name="text_cancel">Throw the text away</string>
+    <string name="text_field">Type your text here</string>
+    <string name="tool_line">Line</string>
+    <string name="tool_rectangle">Rectangle</string>
+    <string name="tool_triangle">Triangle</string>
+    <string name="tip_triangle">Drag on the picture to draw a triangle. Drag down for one that points up.</string>
+    <string name="tool_circle">Circle</string>
+    <string name="rail_snapping_on">Snapping on</string>
+    <string name="rail_snapping_off">Snapping off</string>
+    <!-- %1$s is a colour name. -->
+    <string name="rail_colour">Colour %1$s</string>
+    <!-- %1$s is the currently selected colour. -->
+    <string name="rail_more_colours">More colours (currently: %1$s)</string>
+    <!-- %1$s is the brush's name. -->
+    <string name="rail_brush_settings">Brush style and opacity: %1$s</string>
+
+    <!-- Brushes. The description is what the settings dialog shows under the
+         name; both are read aloud, so neither is decoration. -->
+    <string name="brush_pen">Pen</string>
+    <string name="brush_pen_description">Solid marker with uniform width</string>
+    <string name="brush_paintbrush">Paintbrush</string>
+    <string name="brush_paintbrush_description">Soft expressive brush with gentle wet edges</string>
+    <string name="brush_pencil">Pencil</string>
+    <string name="brush_pencil_description">A fine drawing pencil, lightly textured</string>
+    <string name="brush_charcoal">Charcoal</string>
+    <string name="brush_charcoal_description">Soft and grainy, laid down gently</string>
+    <string name="brush_fountain_pen">Fountain pen</string>
+    <string name="brush_fountain_pen_description">Calligraphic ink with an angled nib</string>
+
+    <!-- Colour names, shared by the palette grid and the rail's quick colours.
+         One key per distinct German word — a colour picked in two places must
+         be announced with the same name in both. -->
+    <string name="colour_red">Red</string>
+    <string name="colour_orange">Orange</string>
+    <string name="colour_yellow">Yellow</string>
+    <string name="colour_lime">Lime</string>
+    <string name="colour_green">Green</string>
+    <string name="colour_turquoise">Turquoise</string>
+    <string name="colour_blue">Blue</string>
+    <string name="colour_dark_blue">Dark blue</string>
+    <string name="colour_purple">Purple</string>
+    <string name="colour_pink">Pink</string>
+    <string name="colour_white">White</string>
+    <string name="colour_black">Black</string>
+    <string name="colour_rose">Rose</string>
+    <string name="colour_light_yellow">Light yellow</string>
+    <string name="colour_light_green">Light green</string>
+    <string name="colour_light_blue">Light blue</string>
+    <string name="colour_lilac">Lilac</string>
+    <string name="colour_grey">Grey</string>
+    <string name="colour_dark_red">Dark red</string>
+    <string name="colour_dark_green">Dark green</string>
+    <string name="colour_brown">Brown</string>
+    <string name="colour_skin_light">Light skin</string>
+    <string name="colour_skin_medium">Medium skin</string>
+    <string name="colour_skin_dark">Dark skin</string>
+
+    <!-- ColourNamer's own hue table, for mixed colours. Deliberately separate
+         from the colour_* keys above: the two tables are independent by
+         design, and must stay so even where the words are the same. -->
+    <string name="hue_red">Red</string>
+    <string name="hue_orange">Orange</string>
+    <string name="hue_yellow">Yellow</string>
+    <string name="hue_lime">Lime</string>
+    <string name="hue_green">Green</string>
+    <string name="hue_turquoise">Turquoise</string>
+    <string name="hue_blue">Blue</string>
+    <string name="hue_purple">Purple</string>
+    <string name="hue_pink">Pink</string>
+    <string name="hue_black">Black</string>
+    <string name="hue_white">White</string>
+    <string name="hue_grey">Grey</string>
+    <string name="hue_dark_grey">Dark grey</string>
+    <string name="hue_light_grey">Light grey</string>
+    <!-- %1$s is a hue name from this same table, e.g. "Red" -> "Light red". -->
+    <string name="hue_light">Light %1$s</string>
+    <!-- %1$s is a hue name from this same table, e.g. "Red" -> "Dark red". -->
+    <string name="hue_dark">Dark %1$s</string>
+
+    <!-- Colour picker dialog. -->
+    <string name="picker_mode_wheel">Colour wheel</string>
+    <string name="picker_mode_square">Colour area</string>
+    <string name="picker_mode_palette">Palettes</string>
+    <string name="picker_title">Choose a colour</string>
+    <string name="picker_before">Before</string>
+    <string name="picker_after">New</string>
+    <string name="picker_apply">Apply</string>
+    <string name="picker_brightness">Brightness</string>
+    <!-- %1$d is the brightness as a percentage. %% is a literal percent sign. -->
+    <string name="picker_brightness_value">%1$d%%</string>
+    <string name="picker_wheel">Colour wheel picker</string>
+    <string name="picker_square">Colour area</string>
+    <string name="picker_hue">Hue</string>
+    <string name="picker_hex_input">Hex code input field</string>
+    <string name="picker_group_standard">Standard colours</string>
+    <string name="picker_group_pastel">Pastel and natural</string>
+    <string name="picker_group_shades">Shades and skin tones</string>
+    <!-- %1$s is a colour name. -->
+    <string name="picker_swatch">Colour swatch %1$s</string>
+    <!-- Never shown: Swatch requires a resource id even for a mixed colour,
+         whose real name is always carried in Swatch.computedName instead. -->
+    <string name="picker_mixed_colour">Mixed colour</string>
+
+    <!-- Export dialog. -->
+    <string name="export_dialog_title">Save picture</string>
+    <string name="export_format_label">Choose a file format</string>
+    <string name="export_format_png_subtitle">Lossless picture, great for photos, printing &amp; the web</string>
+    <string name="export_format_svg_subtitle">Lines as sharp vector paths where the drawing allows it; fills and text stay pictures</string>
+    <string name="export_paper_background">Paper background</string>
+    <string name="export_paper_opaque">Solid paper</string>
+    <string name="export_paper_transparent">Transparent background</string>
+    <string name="export_toggle_white_background">Toggle white background</string>
+    <string name="export_include_reference">Embed template/reference picture</string>
+    <string name="export_reference_included">Template is saved along with the picture</string>
+    <string name="export_reference_excluded">Save only what you drew yourself</string>
+    <string name="export_toggle_reference">Include template in export</string>
+    <string name="export_in_progress">Saving to device gallery …</string>
+    <string name="export_save_to_gallery">Save to gallery</string>
+    <string name="export_share">Share</string>
+
+    <!-- Export formats, shown in the export dialog's format picker. -->
+    <string name="export_format_png">PNG (high picture quality)</string>
+    <string name="export_format_svg">SVG (layers kept)</string>
+
+    <!-- Size picker, and the light/dark switch. Spoken labels only: both
+         controls are pure graphics, so without these a screen reader has
+         nothing at all to announce. -->
+    <!-- %1$d is the stroke width in dp; "dp" is literal in both languages. -->
+    <string name="size_picker_description">Stroke width %1$d dp</string>
+    <!-- %1$d is the stroke width in dp. -->
+    <string name="size_preview_description">Stroke width preview %1$d</string>
+    <string name="theme_switch_to_light">Light mode</string>
+    <string name="theme_switch_to_dark">Dark mode</string>
+
+    <!-- Brush settings dialog. -->
+    <string name="brush_dialog_title">Brush &amp; tools</string>
+    <string name="brush_type_label">Brush type</string>
+    <string name="brush_size_label">Size</string>
+    <!-- %1$d is the brush size; "dp" is literal, the unit is written the same in German. -->
+    <string name="brush_size_value">%1$d dp</string>
+    <!-- %1$d is the brush size in dp. -->
+    <string name="brush_size_description">Brush size %1$d</string>
+    <string name="brush_opacity_label">Opacity</string>
+    <!-- %1$d is the opacity as a percentage. %% is a literal percent sign. -->
+    <string name="brush_opacity_value">%1$d %%</string>
+    <!-- %1$d is the opacity as a percentage. -->
+    <string name="brush_opacity_description">Opacity %1$d percent</string>
+    <string name="brush_stabilization_label">Smoothing (tremor reduction)</string>
+    <string name="brush_stabilization_off">Off (0%%)</string>
+    <!-- %1$d is the smoothing level as a percentage. -->
+    <string name="brush_stabilization_light">Light (%1$d%%)</string>
+    <!-- %1$d is the smoothing level as a percentage. -->
+    <string name="brush_stabilization_medium">Medium (%1$d%%)</string>
+    <!-- %1$d is the smoothing level as a percentage. -->
+    <string name="brush_stabilization_strong">Strong (%1$d%%)</string>
+    <string name="brush_stabilization_max">Maximum (100%%)</string>
+    <!-- %1$d is the smoothing level as a percentage. -->
+    <string name="brush_stabilization_description">Stroke stabilization %1$d percent</string>
+    <!-- %1$d is size in dp, %2$d is opacity as a percentage, %3$d is smoothing as a percentage. -->
+    <string name="brush_preview_summary">Size: %1$d dp • Opacity: %2$d%% • Smoothing: %3$d%%</string>
+
+    <!-- Reference image dialog: import a photo, or pick a preset tracing
+         template, onto the non-editable background layer. -->
+    <string name="reference_dialog_title">Reference image &amp; template</string>
+    <string name="reference_dialog_intro">A reference image sits protected on a non-editable background layer. That lets you trace a subject precisely, or draw beside it for inspiration, without ever painting over or deleting the template by accident.</string>
+    <string name="reference_show_template">Show template</string>
+    <string name="reference_opacity_label">Opacity (transparency)</string>
+    <string name="reference_opacity_light">10% (Faint)</string>
+    <string name="reference_opacity_ideal">50% (Ideal for tracing)</string>
+    <string name="reference_opacity_strong">100% (Strong)</string>
+    <string name="reference_choose_other">Other image</string>
+    <string name="reference_remove">Remove</string>
+    <string name="reference_step_pick_image">1. Choose a picture from your gallery or photos:</string>
+    <string name="reference_placement_mode">Placement mode:</string>
+    <string name="reference_load_own_image">Load your own photo / picture</string>
+    <string name="reference_load_failed">Could not open that picture. Try another one.</string>
+    <string name="reference_step_pick_template">2. Or choose a tracing template:</string>
+    <string name="reference_back_to_current">Back to current template</string>
+    <!-- %1$s is the template's title, e.g. "Kitten". -->
+    <string name="reference_template_content_description">Template: %1$s</string>
+
+    <!-- ReferenceFitMode: how the reference image is placed on the canvas. -->
+    <string name="reference_fit_center">Fit</string>
+    <string name="reference_fit_center_description">Fit the whole image centred</string>
+    <string name="reference_fill_crop">Fill</string>
+    <string name="reference_fill_crop_description">Fill the screen, centred</string>
+    <string name="reference_side_by_side">Side by side</string>
+    <string name="reference_side_by_side_description">Place on the left/top for tracing beside it</string>
+
+    <!-- Preset reference templates: title and description shown in the
+         template picker. -->
+    <string name="reference_template_cat">Kitten</string>
+    <string name="reference_template_cat_description">A cute cat with whiskers to trace</string>
+    <string name="reference_template_rocket">Space rocket</string>
+    <string name="reference_template_rocket_description">A fast rocket with stars and flames</string>
+    <string name="reference_template_butterfly">Butterfly</string>
+    <string name="reference_template_butterfly_description">Symmetrical wings and patterns</string>
+    <string name="reference_template_dino">Dinosaur</string>
+    <string name="reference_template_dino_description">A friendly dino with spikes</string>
+    <string name="reference_template_castle">Knight\'s castle</string>
+    <string name="reference_template_castle_description">A fairy-tale castle with towers and flags</string>
+    <string name="reference_template_flower">Sunflower</string>
+    <string name="reference_template_flower_description">A big flower with petals and a smiling sun</string>
+    <string name="reference_template_house">House with a garden</string>
+    <string name="reference_template_house_description">A house with a door, windows, a tree and a sunny sky</string>
+    <string name="reference_template_fish">Fish</string>
+    <string name="reference_template_fish_description">A fish with scales, fins and bubbles</string>
+    <string name="reference_template_car">Car</string>
+    <string name="reference_template_car_description">A little car with big wheels on the road</string>
+    <string name="reference_template_owl">Owl</string>
+    <string name="reference_template_owl_description">A wise owl on a branch</string>
+    <string name="reference_template_sailboat">Sailboat</string>
+    <string name="reference_template_sailboat_description">A sailboat with flags on the waves</string>
+    <string name="reference_template_robot">Robot</string>
+    <string name="reference_template_robot_description">A robot with buttons, arms and an antenna</string>
+    <string name="reference_template_icecream">Ice cream</string>
+    <string name="reference_template_icecream_description">Two scoops, a cherry and sprinkles</string>
+    <string name="reference_template_snail">Snail</string>
+    <string name="reference_template_snail_description">A snail with a swirly shell</string>
+    <string name="reference_template_train">Train</string>
+    <string name="reference_template_train_description">A little steam train with a wagon</string>
+    <string name="reference_template_balloon">Hot-air balloon</string>
+    <string name="reference_template_balloon_description">A balloon with a basket, floating between clouds</string>
+    <string name="reference_template_rainbow">Rainbow</string>
+    <string name="reference_template_rainbow_description">A big rainbow with clouds and a sun</string>
+    <string name="reference_template_ladybird">Ladybird</string>
+    <string name="reference_template_ladybird_description">A ladybird with six spots</string>
+    <string name="reference_template_mushroom">Mushroom house</string>
+    <string name="reference_template_mushroom_description">A cosy house inside a toadstool</string>
+    <string name="reference_template_bear">Bear</string>
+    <string name="reference_template_bear_description">A friendly bear face with a bow tie</string>
+    <string name="reference_template_rabbit">Rabbit</string>
+    <string name="reference_template_rabbit_description">A rabbit with long ears and whiskers</string>
+    <string name="reference_template_aeroplane">Aeroplane</string>
+    <string name="reference_template_aeroplane_description">A passenger plane in the clouds</string>
+    <string name="reference_template_tractor">Tractor</string>
+    <string name="reference_template_tractor_description">A tractor with big wheels</string>
+    <string name="reference_template_pizza">Pizza</string>
+    <string name="reference_template_pizza_description">A pizza cut in eight slices</string>
+    <string name="reference_template_fire_truck">Fire engine</string>
+    <string name="reference_template_fire_truck_description">A red fire engine with ladder and siren</string>
+    <string name="reference_template_excavator">Excavator</string>
+    <string name="reference_template_excavator_description">A construction excavator with digging bucket</string>
+    <string name="reference_template_stegosaurus">Stegosaurus</string>
+    <string name="reference_template_stegosaurus_description">A friendly dinosaur with back plates</string>
+    <string name="reference_template_pirate_ship">Pirate ship</string>
+    <string name="reference_template_pirate_ship_description">A pirate ship with sails on the waves</string>
+    <string name="reference_template_unicorn">Unicorn</string>
+    <string name="reference_template_unicorn_description">A magical unicorn with horn and stars</string>
+    <string name="reference_template_dolphin">Dolphin</string>
+    <string name="reference_template_dolphin_description">A cheerful dolphin leaping in the waves</string>
+
+    <!-- Gallery screen tiles. -->
+    <string name="gallery_new_drawing">New picture</string>
+    <!-- %1$s is the drawing's id. -->
+    <string name="gallery_drawing_open">Picture %1$s open</string>
+    <!-- %1$s is the drawing's id. -->
+    <string name="gallery_drawing">Picture %1$s</string>
+
+    <!-- Share sheet titles, PNG vs. SVG. -->
+    <string name="share_svg">Share SVG</string>
+    <string name="share_picture">Share picture</string>
+
+    <!-- Fill confirmation dialog: a fill about to cover most of the canvas. -->
+    <string name="fill_confirm_title">Almost everything got filled</string>
+    <!-- %1$d is the filled area as a percentage. -->
+    <string name="fill_confirm_body">%1$d %% of the area would be filled. Really?</string>
+    <string name="fill_confirm_yes">Yes</string>
+    <string name="fill_confirm_no">No</string>
+
+    <!-- Clear-canvas confirmation dialog. -->
+    <string name="clear_confirm_title">Clear picture?</string>
+    <string name="clear_confirm_body">The current content will be deleted and saved. Other pictures stay untouched.</string>
+    <string name="clear_confirm_confirm">Delete</string>
+
+    <string name="loading_drawing">Loading picture …</string>
+    <string name="drawing_unreadable_notice">That picture could not be opened. It was left as it is, and a new page was started.</string>
+
+    <!-- Export/share notices, shown briefly at the bottom of the screen. -->
+    <!-- %1$s is the saved file's display name. -->
+    <string name="export_notice_saved">Saved to gallery: %1$s</string>
+    <!-- SVG saved with the lines as vector paths. %1$s is the saved file's display name. -->
+    <string name="export_notice_saved_vector">Saved to gallery with vector lines: %1$s</string>
+    <!-- SVG saved with the lines as a picture. %1$s is the file name, %2$s one of the export_line_reason_* texts. -->
+    <string name="export_notice_saved_picture_lines">Saved to gallery: %1$s. The lines are a picture in this file: %2$s</string>
+    <string name="export_line_reason_legacy">the drawing is older than vector lines</string>
+    <string name="export_line_reason_recoloured">a colour was changed by area</string>
+    <string name="export_line_reason_unverified">the drawing could not be checked</string>
+    <string name="export_notice_export_failed">Saving the picture did not work.</string>
+    <string name="autosave_failed_notice">Could not save your drawing. Keep drawing — it will try again.</string>
+    <string name="export_notice_share_failed">Sharing the picture did not work.</string>
+
+    <!-- About -->
+    <string name="about_tagline">A drawing app for children, made for a stylus and a tablet.</string>
+    <!-- %1$s is the brand name, not translated. -->
+    <string name="about_maker">A product of %1$s.</string>
+    <!-- %1$s is the version, e.g. 0.1.0 — never translated. Debug builds add the short commit: 0.1.0-abc1234. -->
+    <string name="about_version">Version %1$s</string>
+    <!-- %1$s is the SPDX licence identifier, e.g. GPL-3.0-or-later. It is a
+         formal identifier and must appear exactly, so it stays a parameter
+         rather than part of the translated sentence. -->
+    <string name="about_licence">Licence: %1$s</string>
+
+    <!-- Mode Selection (Kids vs Pro) -->
+    <string name="mode_dialog_title">Who is drawing today?</string>
+    <string name="mode_dialog_subtitle">Choose your workspace:</string>
+    <string name="mode_kid_title">Kids</string>
+    <string name="mode_kid_subtitle">Simple &amp; distraction-free with big buttons and pure drawing fun.</string>
+    <string name="mode_pro_title">Pro</string>
+    <string name="mode_pro_subtitle">All tools unlocked: layers, reference images, and detailed controls.</string>
+    <string name="mode_always_ask">Always ask when starting PenPop</string>
+    <string name="settings_ask_mode_on_startup">Ask for mode at startup</string>
+    <string name="settings_choose_mode">Switch mode (Kids / Pro)</string>
+</resources>

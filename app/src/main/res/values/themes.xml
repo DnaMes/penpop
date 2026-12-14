@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        NoActionBar: the app draws its own top bar. An earlier version named the
+        theme after Material 3 and used a parent that HAS an action bar, which sat
+        on top of the app's own bar and hid it entirely. The theme is named after
+        the app now, since it is plain platform Material and not Material 3.
+    -->
+    <style name="Theme.PenPop" parent="android:Theme.Material.NoActionBar" />
+
+    <!--
+        Splash theme. The window background matches the splash backdrop so the
+        launch does not flash a default colour before SplashActivity draws.
+    -->
+    <style name="Theme.PenPop.Splash" parent="android:Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">@color/splash_backdrop</item>
+        <item name="android:statusBarColor">@color/splash_backdrop</item>
+        <item name="android:navigationBarColor">@color/splash_backdrop</item>
+    </style>
+</resources>

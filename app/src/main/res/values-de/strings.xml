@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  German. Every key in values/strings.xml has one here; preflight fails on a
+  key present in only one of the two.
+
+  The German is what a six-year-old actually reads, so it is the wording that
+  was tested on the device, and the English above is the template rather than
+  the other way round. Where the two differ in tone, the German is right.
+-->
+<resources>
+    <string name="app_name">PenPop</string>
+    <string name="brand_name">ERDLABS</string>
+
+    <string name="action_close">Schließen</string>
+
+    <string name="topbar_undo">Zurück</string>
+    <string name="topbar_redo">Vor</string>
+    <string name="topbar_new">Neu</string>
+    <string name="topbar_clear">Alles löschen</string>
+    <string name="topbar_export">Bild sichern</string>
+    <string name="topbar_reference">Vorlage</string>
+    <string name="topbar_gallery">Bilder</string>
+    <string name="topbar_lock_paper">Blatt fixieren</string>
+    <string name="topbar_unlock_paper">Blatt entsperren</string>
+    <string name="topbar_settings">Einstellungen</string>
+    <!-- Long-press help: one plain sentence per control, shown under its name.
+         Written for someone who does not know what the icon means. -->
+    <string name="settings_hide_menus_while_drawing">Menüs beim Zeichnen ausblenden</string>
+    <string name="tip_undo">Nimmt den letzten Strich zurück. Nochmal tippen geht weiter zurück.</string>
+    <string name="tip_redo">Holt zurück, was du gerade zurückgenommen hast.</string>
+    <string name="tip_new">Beginnt ein neues, leeres Bild. Das bisherige bleibt in „Bilder“ gespeichert.</string>
+    <string name="tip_clear">Löscht alles vom aktuellen Bild. Vorher wirst du gefragt.</string>
+    <string name="tip_export">Speichert das Bild in der Galerie des Tablets oder teilt es mit einer anderen App.</string>
+    <string name="tip_reference">Legt eine Vorlage oder ein Foto hinter deine Zeichnung zum Abpausen. Sie kann nicht aus Versehen übermalt werden.</string>
+    <string name="tip_gallery">Zeigt alle deine gespeicherten Bilder. Tippe eins an, um weiterzumalen.</string>
+    <string name="tip_lock_paper">Versteckt die Menüs zum ungestörten Malen. Wische von oben, um das Menü wieder anzuzeigen.</string>
+    <string name="tip_unlock_paper">Menüs dauerhaft wieder anzeigen.</string>
+    <string name="notice_canvas_locked">Blatt fixiert. Wische von oben, um das Menü anzuzeigen.</string>
+    <string name="tip_settings">Einstellungen für Erwachsene: Stiftdruck, Zoom, Papierfarbe, welche Werkzeuge sichtbar sind.</string>
+    <string name="tip_reset_zoom">Du hast hineingezoomt. Tippen zeigt wieder das ganze Bild.</string>
+    <string name="tip_theme">Schaltet die ganze App zwischen hellem und dunklem Aussehen um.</string>
+    <string name="tip_eraser">Radiert Teile deiner Zeichnung weg. Male über das, was weg soll.</string>
+    <string name="tip_fill">Farbeimer: Tippe auf eine geschlossene Fläche, um sie mit der aktuellen Farbe zu füllen.</string>
+    <string name="tip_eyedropper">Tippe auf eine Stelle im Bild, um ihre Farbe aufzunehmen. Dein letztes Werkzeug kommt von selbst zurück.</string>
+    <string name="tip_recolour">Tippe eine Farbe im Bild an, dann wird sie zu deiner gewählten Farbe. Alles in dieser Farbe ändert sich auf einmal.</string>
+    <string name="tip_brush_more">Wie dick der Strich ist, wie kräftig die Farbe, und wie stark die Linie geglättet wird.</string>
+    <string name="tip_line">Ziehe auf dem Bild, um eine gerade Linie zu zeichnen.</string>
+    <string name="tip_rectangle">Ziehe auf dem Bild, um ein Rechteck zu zeichnen.</string>
+    <string name="tip_circle">Ziehe auf dem Bild, um einen Kreis oder ein Oval zu zeichnen.</string>
+    <string name="tip_snapping">Macht Linien gerade und Rechtecke und Kreise gleichmäßig.</string>
+    <string name="rail_point_snap_on">Einrasten an Punkten: an</string>
+    <string name="rail_point_snap_off">Einrasten an Punkten: aus</string>
+    <string name="tip_point_snap">Neue Linien und Formen rasten an den Enden und Ecken von dem ein, was schon gemalt ist, so kannst du sie verbinden.</string>
+    <string name="rail_symmetry_on">Spiegeln: an</string>
+    <string name="rail_symmetry_off">Spiegeln: aus</string>
+    <string name="tip_symmetry">Alles, was du malst, erscheint auch auf der anderen Seite des Blatts, wie die Flügel eines Schmetterlings.</string>
+    <string name="tip_brush_settings">Wähle die Pinselart (Filzstift, Malpinsel, Bleistift, Kohle, Füller) und wie durchsichtig die Farbe ist.</string>
+    <string name="tip_more_colours">Öffnet alle Farben, damit du genau die richtige wählen oder mischen kannst.</string>
+    <string name="tip_shapes">Öffnet ein kleines Menü: gerade Linie, Rechteck oder Kreis zeichnen.</string>
+    <string name="topbar_reset_zoom">Ganzes Bild zeigen</string>
+    <string name="topbar_zoom_percent">%1$d %%</string>
+
+    <string name="settings_done">Fertig</string>
+    <string name="settings_for_you">Für dich</string>
+    <string name="settings_theme">Hell oder dunkel</string>
+    <string name="settings_paper_colour">Papierfarbe</string>
+    <string name="settings_for_adults">Für Erwachsene</string>
+    <string name="settings_zoom">Zoomen mit zwei Fingern</string>
+    <string name="settings_pressure">Stift-Druck auswerten</string>
+    <string name="settings_palm_rejection">Aufliegende Hand ignorieren</string>
+    <string name="settings_lock_mode">App am Bildschirm fixieren (lösen mit der System-Geste)</string>
+    <string name="settings_pro_mode">Profi-Modus: Ebenen</string>
+    <string name="topbar_layers">Ebenen</string>
+    <string name="tip_layers">Ebenen hinzufügen, ausblenden und stapeln, und wählen, auf welcher du malst.</string>
+    <string name="layers_title">Ebenen</string>
+    <string name="layers_hint">Striche gehen auf die angehakte Ebene. Farbe füllen geht immer auf die Farbebene.</string>
+    <string name="layers_add">Ebene hinzufügen (%1$d von %2$d)</string>
+    <string name="layer_move_up">%1$s nach oben schieben</string>
+    <string name="layer_move_down">%1$s nach unten schieben</string>
+    <string name="layer_delete">%1$s löschen</string>
+    <string name="layer_default_name">Ebene %1$d</string>
+    <string name="layer_role_reference">Vorlage</string>
+    <string name="layer_role_colour">Farbe</string>
+    <string name="layer_role_lines">Linien</string>
+    <string name="layer_role_text">Wörter</string>
+    <string name="layer_draw_here">Auf %1$s malen</string>
+    <string name="layer_visible">%1$s anzeigen</string>
+    <string name="settings_stabilisation">Glättung: %1$d %%</string>
+    <string name="settings_show_tools">Werkzeuge zeigen</string>
+    <string name="settings_tool_shapes">Formen</string>
+    <string name="settings_rotate">Bild drehen</string>
+    <string name="settings_about">Über %1$s</string>
+    <string name="settings_reset">Alles zurücksetzen</string>
+    <string name="settings_reset_title">Alles zurücksetzen?</string>
+    <string name="settings_reset_body">Alle Bilder werden gelöscht und alle Einstellungen auf den Anfang zurückgesetzt — die Farbe der App eingeschlossen, die App steht danach wieder auf hell. Das lässt sich nicht rückgängig machen.</string>
+    <string name="settings_reset_confirm">Ja, alles löschen</string>
+    <string name="action_cancel">Abbrechen</string>
+
+    <string name="paper_white">Weiß</string>
+    <string name="paper_cream">Creme</string>
+    <string name="paper_blue">Blau</string>
+    <string name="settings_paper_pattern">Papiermuster</string>
+    <string name="pattern_none">Leer</string>
+    <string name="pattern_lines">Linien</string>
+    <string name="pattern_squares">Kästchen</string>
+    <string name="pattern_big_squares">Große Kästchen</string>
+    <string name="pattern_dots">Punkte</string>
+    <string name="pattern_triangles">Dreiecke</string>
+
+    <string name="tool_eraser">Radierer</string>
+    <string name="tool_fill">Füllen</string>
+    <string name="tool_eyedropper">Farbe aufnehmen</string>
+    <string name="tool_recolour">Farbe tauschen</string>
+    <string name="tool_colour_tools">Farbwerkzeuge</string>
+    <string name="tip_colour_tools">Nimm eine Farbe aus dem Bild auf oder tausche eine Farbe im Bild gegen eine andere.</string>
+    <string name="brush_more">Größe, Deckkraft, Glättung</string>
+    <!-- Text tool: tap the picture, type, choose a size, confirm. -->
+    <string name="tool_text">Text</string>
+    <string name="tip_text">Tippe aufs Bild, schreibe ein Wort und bestätige. Es gibt vier Größen. Das Wort hat die Farbe, mit der du gerade malst.</string>
+    <string name="text_size_small">Kleine Schrift</string>
+    <string name="text_size_medium">Mittlere Schrift</string>
+    <string name="text_size_large">Große Schrift</string>
+    <string name="text_size_huge">Riesige Schrift</string>
+    <string name="text_confirm">Text setzen</string>
+    <string name="text_cancel">Text verwerfen</string>
+    <string name="text_field">Hier Text eingeben</string>
+    <string name="tool_line">Linie</string>
+    <string name="tool_rectangle">Rechteck</string>
+    <string name="tool_triangle">Dreieck</string>
+    <string name="tip_triangle">Ziehe auf dem Bild, um ein Dreieck zu zeichnen. Nach unten ziehen gibt eins, das nach oben zeigt.</string>
+    <string name="tool_circle">Kreis</string>
+    <string name="rail_snapping_on">Magnetisches Einrasten aktiviert</string>
+    <string name="rail_snapping_off">Einrasten deaktiviert</string>
+    <string name="rail_colour">Farbe %1$s</string>
+    <string name="rail_more_colours">Mehr Farben (Aktuell: %1$s)</string>
+    <string name="rail_brush_settings">Pinselstil &amp; Deckkraft: %1$s</string>
+
+    <string name="brush_pen">Filzstift</string>
+    <string name="brush_pen_description">Deckender Farbstift mit klarer Linie</string>
+    <string name="brush_paintbrush">Malpinsel</string>
+    <string name="brush_paintbrush_description">Weicher Pinsel mit sanften Kanten zum Malen</string>
+    <string name="brush_pencil">Bleistift</string>
+    <string name="brush_pencil_description">Feiner Zeichenstift mit leichter Textur und mittlerer Deckkraft</string>
+    <string name="brush_charcoal">Kohle</string>
+    <string name="brush_charcoal_description">Weiche, körnige Kohle mit sanftem Auftrag</string>
+    <string name="brush_fountain_pen">Füllfederhalter</string>
+    <string name="brush_fountain_pen_description">Kalligrafische Tinte mit kantiger Spitze</string>
+
+    <string name="colour_red">Rot</string>
+    <string name="colour_orange">Orange</string>
+    <string name="colour_yellow">Gelb</string>
+    <string name="colour_lime">Limette</string>
+    <string name="colour_green">Grün</string>
+    <string name="colour_turquoise">Türkis</string>
+    <string name="colour_blue">Blau</string>
+    <string name="colour_dark_blue">Dunkelblau</string>
+    <string name="colour_purple">Lila</string>
+    <string name="colour_pink">Pink</string>
+    <string name="colour_white">Weiß</string>
+    <string name="colour_black">Schwarz</string>
+    <string name="colour_rose">Rosa</string>
+    <string name="colour_light_yellow">Hellgelb</string>
+    <string name="colour_light_green">Hellgrün</string>
+    <string name="colour_light_blue">Hellblau</string>
+    <string name="colour_lilac">Flieder</string>
+    <string name="colour_grey">Grau</string>
+    <string name="colour_dark_red">Dunkelrot</string>
+    <string name="colour_dark_green">Dunkelgrün</string>
+    <string name="colour_brown">Braun</string>
+    <string name="colour_skin_light">Haut hell</string>
+    <string name="colour_skin_medium">Haut mittel</string>
+    <string name="colour_skin_dark">Haut dunkel</string>
+
+    <string name="hue_red">Rot</string>
+    <string name="hue_orange">Orange</string>
+    <string name="hue_yellow">Gelb</string>
+    <string name="hue_lime">Limette</string>
+    <string name="hue_green">Grün</string>
+    <string name="hue_turquoise">Türkis</string>
+    <string name="hue_blue">Blau</string>
+    <string name="hue_purple">Lila</string>
+    <string name="hue_pink">Pink</string>
+    <string name="hue_black">Schwarz</string>
+    <string name="hue_white">Weiß</string>
+    <string name="hue_grey">Grau</string>
+    <string name="hue_dark_grey">Dunkelgrau</string>
+    <string name="hue_light_grey">Hellgrau</string>
+    <string name="hue_light">Helles %1$s</string>
+    <string name="hue_dark">Dunkles %1$s</string>
+
+    <string name="picker_mode_wheel">Farbrad</string>
+    <string name="picker_mode_square">Farbfläche</string>
+    <string name="picker_mode_palette">Paletten</string>
+    <string name="picker_title">Farbauswahl</string>
+    <string name="picker_before">Vorher</string>
+    <string name="picker_after">Neu</string>
+    <string name="picker_apply">Übernehmen</string>
+    <string name="picker_brightness">Helligkeit</string>
+    <string name="picker_brightness_value">%1$d%%</string>
+    <string name="picker_wheel">Farbrad Farbauswahl</string>
+    <string name="picker_square">Farbfläche</string>
+    <string name="picker_hue">Farbton</string>
+    <string name="picker_hex_input">Hex-Code Eingabefeld</string>
+    <string name="picker_group_standard">Standardfarben</string>
+    <string name="picker_group_pastel">Pastell &amp; Natürlich</string>
+    <string name="picker_group_shades">Schatten &amp; Hauttöne</string>
+    <string name="picker_swatch">Farbfeld %1$s</string>
+    <string name="picker_mixed_colour">Gemischte Farbe</string>
+
+    <string name="export_dialog_title">Bild exportieren</string>
+    <string name="export_format_label">Dateiformat auswählen</string>
+    <string name="export_format_png_subtitle">Verlustfreies Bild, ideal für Fotos, Druck &amp; Web</string>
+    <string name="export_format_svg_subtitle">Linien als scharfe Vektorpfade, wo die Zeichnung es zulässt; Füllungen und Text bleiben Bilder</string>
+    <string name="export_paper_background">Papierhintergrund</string>
+    <string name="export_paper_opaque">Deckendes Papier</string>
+    <string name="export_paper_transparent">Transparenter Hintergrund</string>
+    <string name="export_toggle_white_background">Weißer Hintergrund umschalten</string>
+    <string name="export_include_reference">Vorlage/Referenzbild einbetten</string>
+    <string name="export_reference_included">Vorlage wird im Bild mitgespeichert</string>
+    <string name="export_reference_excluded">Nur dein selbst gezeichnetes Bild speichern</string>
+    <string name="export_toggle_reference">Vorlage im Export einbinden</string>
+    <string name="export_in_progress">Exportiere in Geräte-Galerie …</string>
+    <string name="export_save_to_gallery">In Galerie speichern</string>
+    <string name="export_share">Teilen</string>
+
+    <string name="export_format_png">PNG (Hohe Bildqualität)</string>
+    <string name="export_format_svg">SVG (mit Ebenen)</string>
+
+    <string name="size_picker_description">Strichstärke %1$d dp</string>
+    <string name="size_preview_description">Vorschau Strichstärke %1$d</string>
+    <string name="theme_switch_to_light">Heller Modus</string>
+    <string name="theme_switch_to_dark">Dunkler Modus</string>
+
+    <string name="brush_dialog_title">Pinsel &amp; Werkzeuge</string>
+    <string name="brush_type_label">Pinselart</string>
+    <string name="brush_size_label">Größe</string>
+    <string name="brush_size_value">%1$d dp</string>
+    <string name="brush_size_description">Pinselgröße %1$d</string>
+    <string name="brush_opacity_label">Deckkraft</string>
+    <string name="brush_opacity_value">%1$d %%</string>
+    <string name="brush_opacity_description">Deckkraft %1$d Prozent</string>
+    <string name="brush_stabilization_label">Glättung (Zitterschutz)</string>
+    <string name="brush_stabilization_off">Aus (0%%)</string>
+    <string name="brush_stabilization_light">Leicht (%1$d%%)</string>
+    <string name="brush_stabilization_medium">Mittel (%1$d%%)</string>
+    <string name="brush_stabilization_strong">Stark (%1$d%%)</string>
+    <string name="brush_stabilization_max">Maximal (100%%)</string>
+    <string name="brush_stabilization_description">Strichstabilisierung %1$d Prozent</string>
+    <string name="brush_preview_summary">Größe: %1$d dp • Deckkraft: %2$d%% • Glättung: %3$d%%</string>
+
+    <string name="reference_dialog_title">Referenzbild &amp; Vorlage</string>
+    <string name="reference_dialog_intro">Ein Referenzbild liegt geschützt auf einer nicht-editierbaren Hintergrundebene. So kannst du Motive präzise durchpausen (Tracing) oder als Inspiration daneben zeichnen, ohne die Vorlage versehentlich zu übermalen oder zu löschen.</string>
+    <string name="reference_show_template">Vorlage anzeigen</string>
+    <string name="reference_opacity_label">Deckkraft (Transparenz)</string>
+    <string name="reference_opacity_light">10% (Zart)</string>
+    <string name="reference_opacity_ideal">50% (Ideal zum Durchpausen)</string>
+    <string name="reference_opacity_strong">100% (Kräftig)</string>
+    <string name="reference_choose_other">Anderes Bild</string>
+    <string name="reference_remove">Entfernen</string>
+    <string name="reference_step_pick_image">1. Bild aus Galerie oder Fotos wählen:</string>
+    <string name="reference_placement_mode">Platzierungsmodus:</string>
+    <string name="reference_load_own_image">Eigenes Foto / Bild laden</string>
+    <string name="reference_load_failed">Dieses Bild konnte nicht geöffnet werden. Probier ein anderes.</string>
+    <string name="reference_step_pick_template">2. Oder Malvorlage zum Nachzeichnen wählen:</string>
+    <string name="reference_back_to_current">Zurück zur aktuellen Vorlage</string>
+    <string name="reference_template_content_description">Vorlage: %1$s</string>
+
+    <string name="reference_fit_center">Einpassen</string>
+    <string name="reference_fit_center_description">Ganzes Bild mittig einpassen</string>
+    <string name="reference_fill_crop">Ausfüllen</string>
+    <string name="reference_fill_crop_description">Vollbild zentriert</string>
+    <string name="reference_side_by_side">Nebeneinander</string>
+    <string name="reference_side_by_side_description">Links/Oben platzieren zum Nachzeichnen</string>
+
+    <string name="reference_template_cat">Kätzchen</string>
+    <string name="reference_template_cat_description">Niedliche Katze mit Schnurrhaaren zum Nachzeichnen</string>
+    <string name="reference_template_rocket">Weltraumrakete</string>
+    <string name="reference_template_rocket_description">Schnelle Rakete mit Sternen und Flammen</string>
+    <string name="reference_template_butterfly">Schmetterling</string>
+    <string name="reference_template_butterfly_description">Symmetrische Flügel und Muster</string>
+    <string name="reference_template_dino">Dinosaurier</string>
+    <string name="reference_template_dino_description">Freundlicher Dino mit Stacheln</string>
+    <string name="reference_template_castle">Ritterburg</string>
+    <string name="reference_template_castle_description">Märchenhaftes Schloss mit Türmen und Fahnen</string>
+    <string name="reference_template_flower">Sonnenblume</string>
+    <string name="reference_template_flower_description">Große Blume mit Blütenblättern und lächelnder Sonne</string>
+    <string name="reference_template_house">Haus mit Garten</string>
+    <string name="reference_template_house_description">Haus mit Tür, Fenstern, Baum und Sonne</string>
+    <string name="reference_template_fish">Fisch</string>
+    <string name="reference_template_fish_description">Fisch mit Schuppen, Flossen und Blasen</string>
+    <string name="reference_template_car">Auto</string>
+    <string name="reference_template_car_description">Kleines Auto mit großen Rädern auf der Straße</string>
+    <string name="reference_template_owl">Eule</string>
+    <string name="reference_template_owl_description">Eine kluge Eule auf einem Ast</string>
+    <string name="reference_template_sailboat">Segelboot</string>
+    <string name="reference_template_sailboat_description">Segelboot mit Fähnchen auf den Wellen</string>
+    <string name="reference_template_robot">Roboter</string>
+    <string name="reference_template_robot_description">Roboter mit Knöpfen, Armen und Antenne</string>
+    <string name="reference_template_icecream">Eis</string>
+    <string name="reference_template_icecream_description">Zwei Kugeln, eine Kirsche und Streusel</string>
+    <string name="reference_template_snail">Schnecke</string>
+    <string name="reference_template_snail_description">Schnecke mit Schneckenhaus</string>
+    <string name="reference_template_train">Zug</string>
+    <string name="reference_template_train_description">Kleine Dampflok mit Wagen</string>
+    <string name="reference_template_balloon">Heißluftballon</string>
+    <string name="reference_template_balloon_description">Ballon mit Korb zwischen den Wolken</string>
+    <string name="reference_template_rainbow">Regenbogen</string>
+    <string name="reference_template_rainbow_description">Großer Regenbogen mit Wolken und Sonne</string>
+    <string name="reference_template_ladybird">Marienkäfer</string>
+    <string name="reference_template_ladybird_description">Marienkäfer mit sechs Punkten</string>
+    <string name="reference_template_mushroom">Pilzhaus</string>
+    <string name="reference_template_mushroom_description">Gemütliches Haus in einem Fliegenpilz</string>
+    <string name="reference_template_bear">Bär</string>
+    <string name="reference_template_bear_description">Freundliches Bärengesicht mit Fliege</string>
+    <string name="reference_template_rabbit">Hase</string>
+    <string name="reference_template_rabbit_description">Hase mit langen Ohren und Schnurrhaaren</string>
+    <string name="reference_template_aeroplane">Flugzeug</string>
+    <string name="reference_template_aeroplane_description">Flugzeug zwischen den Wolken</string>
+    <string name="reference_template_tractor">Traktor</string>
+    <string name="reference_template_tractor_description">Traktor mit großen Rädern</string>
+    <string name="reference_template_pizza">Pizza</string>
+    <string name="reference_template_pizza_description">Pizza in acht Stücken</string>
+    <string name="reference_template_fire_truck">Feuerwehrauto</string>
+    <string name="reference_template_fire_truck_description">Ein Feuerwehrauto mit Leiter und Blaulicht</string>
+    <string name="reference_template_excavator">Bagger</string>
+    <string name="reference_template_excavator_description">Ein Baustellen-Bagger mit Schaufel</string>
+    <string name="reference_template_stegosaurus">Stegosaurus</string>
+    <string name="reference_template_stegosaurus_description">Ein freundlicher Dinosaurier mit Rückenplatten</string>
+    <string name="reference_template_pirate_ship">Piratenschiff</string>
+    <string name="reference_template_pirate_ship_description">Ein Piratenschiff mit Segeln auf den Wellen</string>
+    <string name="reference_template_unicorn">Einhorn</string>
+    <string name="reference_template_unicorn_description">Ein magisches Einhorn mit Horn und Sternen</string>
+    <string name="reference_template_dolphin">Delphin</string>
+    <string name="reference_template_dolphin_description">Ein fröhlicher Delphin, der aus den Wellen springt</string>
+
+    <string name="gallery_new_drawing">Neues Bild</string>
+    <string name="gallery_drawing_open">Bild %1$s offen</string>
+    <string name="gallery_drawing">Bild %1$s</string>
+
+    <string name="share_svg">SVG teilen</string>
+    <string name="share_picture">Bild teilen</string>
+
+    <string name="fill_confirm_title">Fast alles wurde gefüllt</string>
+    <string name="fill_confirm_body">%1$d %% der Fläche würden gefüllt. Wirklich?</string>
+    <string name="fill_confirm_yes">Ja</string>
+    <string name="fill_confirm_no">Nein</string>
+
+    <string name="clear_confirm_title">Bild leeren?</string>
+    <string name="clear_confirm_body">Der aktuelle Inhalt wird gelöscht und gespeichert. Andere Bilder bleiben erhalten.</string>
+    <string name="clear_confirm_confirm">Löschen</string>
+
+    <string name="loading_drawing">Bild wird geladen …</string>
+    <string name="drawing_unreadable_notice">Dieses Bild konnte nicht geöffnet werden. Es blieb unverändert, und ein neues Blatt wurde begonnen.</string>
+
+    <string name="export_notice_saved">In Galerie gespeichert: %1$s</string>
+    <string name="export_notice_saved_vector">Mit Vektorlinien in der Galerie gespeichert: %1$s</string>
+    <string name="export_notice_saved_picture_lines">In Galerie gespeichert: %1$s. Die Linien sind in dieser Datei ein Bild: %2$s</string>
+    <string name="export_line_reason_legacy">die Zeichnung ist älter als Vektorlinien</string>
+    <string name="export_line_reason_recoloured">eine Farbe wurde flächig geändert</string>
+    <string name="export_line_reason_unverified">die Zeichnung ließ sich nicht prüfen</string>
+    <string name="export_notice_export_failed">Das Bild konnte nicht gespeichert werden.</string>
+    <string name="autosave_failed_notice">Zeichnung konnte nicht gespeichert werden. Zeichne weiter — es wird erneut versucht.</string>
+    <string name="export_notice_share_failed">Das Bild konnte nicht geteilt werden.</string>
+
+    <string name="about_tagline">Eine Mal-App für Kinder, gemacht für Stift und Tablet.</string>
+    <string name="about_maker">Ein Produkt von %1$s.</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_licence">Lizenz: %1$s</string>
+
+    <!-- Modusauswahl (Kind vs Profi) -->
+    <string name="mode_dialog_title">Wer malt heute?</string>
+    <string name="mode_dialog_subtitle">Wähle deinen Malbereich:</string>
+    <string name="mode_kid_title">Kind</string>
+    <string name="mode_kid_subtitle">Einfach &amp; übersichtlich mit großen Knöpfen und purem Malspaß.</string>
+    <string name="mode_pro_title">Profi</string>
+    <string name="mode_pro_subtitle">Alle Werkzeuge freigeschaltet: Ebenen, Vorlagenbilder und genaue Einstellungen.</string>
+    <string name="mode_always_ask">Beim Start von PenPop immer fragen</string>
+    <string name="settings_ask_mode_on_startup">Beim Start nach Modus fragen</string>
+    <string name="settings_choose_mode">Modus wechseln (Kind / Profi)</string>
+</resources>

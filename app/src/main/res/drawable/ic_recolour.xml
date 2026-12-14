@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Drawn for PenPop; no third-party artwork. Tinted by the rail, so any
+     opaque colour works here.
+
+     Two blobs of paint and an arrow from one to the other: this colour becomes
+     that one. Deliberately unlike the bucket (which pours into a region) and
+     unlike the pipette (which takes a colour away). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- the old colour: a filled blob -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M6.2,7.4m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0" />
+    <!-- the new colour: an open blob, so the two read as different -->
+    <path
+        android:strokeColor="#FF000000"
+        android:strokeWidth="2"
+        android:pathData="M17.8,16.6m-3.8,0a3.8,3.8 0,1 1,7.6 0a3.8,3.8 0,1 1,-7.6 0" />
+    <!-- the swap: a shaft from the old blob towards the new one -->
+    <path
+        android:strokeColor="#FF000000"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M9.4,10.6L14,15.2" />
+    <!-- and its head -->
+    <path
+        android:strokeColor="#FF000000"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M10.2,15.2L14.4,15.2L14.4,11" />
+</vector>

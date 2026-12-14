@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared by the splash window background and SplashActivity's own backdrop,
+         so there is no colour step between the launch window and the first frame. -->
+    <color name="splash_backdrop">#FFFBFAFA</color>
+</resources>

@@ -1,0 +1,165 @@
+# PenPop CI. Runs entirely on GitHub-hosted runners: no custom runner label, no
+# repository variable that could route a job elsewhere, no secrets.
+#
+# The point of this file is the permission check. A source manifest is not
+# evidence: dependencies inject permissions through the manifest merger, so the
+# check reads the built APK, and the `device` job runs the instrumented suite on
+# a real Android runtime, where JVM-only unit tests cannot see a class of bugs.
+
+name: CI
+
+# Documentation-only changes do not run CI. Path filters do not apply to tag
+# pushes, so a release tag always runs, including the RELEASE.md check below.
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+    paths-ignore: ["**.md", ".parachute/**", "docs/**"]
+  pull_request:
+    paths-ignore: ["**.md", ".parachute/**", "docs/**"]
+
+# One run per ref at a time. A newer push on a pull request stops the running
+# one; a run on main or a tag finishes, so every commit gets a result.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+
+      # Caches ~/.gradle between runs (read and write on main, read-only elsewhere).
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+
+      - name: Build
+        run: ./gradlew assembleDebug
+
+      - name: Unit tests
+        run: ./gradlew testDebugUnitTest
+
+      # Fails on any network or location permission; anything else is reported
+      # but allowed, because a legitimate permission needs a README sentence.
+      - name: Permissions in the built APK
+        run: |
+          set -euo pipefail
+          apk=$(find app/build/outputs/apk/debug -name '*.apk' | head -1)
+          aapt=$(find "$ANDROID_HOME/build-tools" -name aapt2 | sort -V | tail -1)
+          perms=$("$aapt" dump permissions "$apk" \
+            | grep 'uses-permission' \
+            | grep -v 'DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION' || true)
+          if [ -n "$perms" ]; then
+            echo "Permissions in the APK:"
+            echo "$perms"
+          fi
+          if grep -qE 'INTERNET|ACCESS_NETWORK_STATE|READ_GSERVICES|ACCESS_.*LOCATION' <<< "$perms"; then
+            echo "::error::A network or location permission reached the APK. See CLAUDE.md rule 1."
+            exit 1
+          fi
+          echo "No network or location permission."
+
+      # A PNG whose header is not 89 50 4E 47 went through a text-mode
+      # conversion and its pixels are gone; git diff reports only "Binary files differ".
+      - name: PNG integrity
+        run: |
+          set -euo pipefail
+          broken=0
+          while IFS= read -r f; do
+            h=$(head -c4 "$f" | od -An -tx1 | tr -d ' ')
+            if [ "$h" != "89504e47" ]; then
+              echo "::error file=$f::Not a PNG — header $h"
+              broken=$((broken+1))
+            fi
+          done < <(find app/src/main/res -name '*.png')
+          [ "$broken" -eq 0 ] || exit 1
+          echo "All PNGs intact."
+
+      # Only on a tag: the release gates, including the project's own blockers.
+      - name: Release preflight
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          if [ -f RELEASE.md ]; then
+            open=$(grep -c '^\s*- \[ \]' RELEASE.md || true)
+            if [ "${open:-0}" -gt 0 ]; then
+              echo "::error::$open unticked item(s) in RELEASE.md"
+              exit 1
+            fi
+          fi
+          echo "Release checklist complete."
+
+  # The instrumented suite on an API 34 x86_64 emulator with hardware
+  # acceleration. Separate job so an emulator failure cannot mask a unit-test or
+  # permission failure in `verify`.
+  device:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+
+      # Hardware acceleration on hosted Linux runners; without it the emulator
+      # falls back to software emulation and the job times out.
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      # A hosted runner has about 14 GB free but the AVD userdata partition
+      # needs more than the default image leaves; the preinstalled toolchains
+      # that this project does not use are removed to make room.
+      - name: Free disk space
+        run: |
+          set -euo pipefail
+          df -h / | tail -1
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup \
+                      /usr/local/lib/android/sdk/ndk \
+                      /opt/hostedtoolcache/CodeQL || true
+          df -h / | tail -1
+
+      # The default AVD is 320x640, and tests that drive absolute view
+      # coordinates fail there; the screen is therefore set to 1080x1920 below.
+      - name: Instrumented tests
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 34
+          target: aosp_atd
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -partition-size 2048
+          script: |
+            adb shell wm size 1080x1920
+            adb shell wm density 420
+            ./gradlew connectedDebugAndroidTest
+
+      - name: Test report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: instrumented-test-results
+          path: app/build/reports/androidTests/connected/
+          if-no-files-found: ignore
+          # Artifacts count against the account's storage quota; an HTML test
+          # report is worth a week, not forever.
+          retention-days: 7

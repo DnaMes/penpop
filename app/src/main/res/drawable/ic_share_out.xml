@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  An arrow leaving a box, upwards.
+
+  The two glyphs this replaces — ic_save and the old ic_export — were both an
+  arrow pointing DOWN into a tray, which is the duplicate a tester
+  reported. A first attempt at this file repeated the mistake: it was Material's
+  file_download with the shaft drawn from the top, which still puts the
+  arrowhead below the shaft. Only rendering it on a device caught that.
+
+  The tip is at y=3 and the shaft descends from it, so the arrow reads as
+  "out of here", matching what every other app uses for send.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M12,3l-5,5 1.41,1.41L11,6.83V16h2V6.83l2.59,2.58L17,8l-5,-5zM5,19v-6H3v6c0,1.1 0.9,2 2,2h14c1.1,0 2,-0.9 2,-2v-6h-2v6H5z" />
+</vector>

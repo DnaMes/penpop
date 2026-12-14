@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    "Show the whole picture" — four corner brackets pointing outwards, the
+    standard fit-to-screen mark. Vector rather than a PNG set so it stays sharp
+    at any density; ic_clear is drawn the same way.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M3,3h6v2H5v4H3V3zM15,3h6v6h-2V5h-4V3zM3,15h2v4h4v2H3V15zM19,15h2v6h-6v-2h4V15z" />
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M7,7h10v10H7V7zM9,9v6h6V9H9z" />
+</vector>

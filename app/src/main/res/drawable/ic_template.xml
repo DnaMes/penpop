@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  A sheet with guide lines: something to draw on top of.
+
+  The first attempt was a framed picture with a mountain and a sun, which is the
+  same motif as ic_gallery sitting beside it in the bar — on screen the two read
+  as near-twins, which is the exact confusion this icon exists to remove.
+
+  So it deliberately carries no photo imagery at all: the gallery owns that
+  language, and a template is a page you trace over.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- The page, with a folded corner so it reads as a sheet rather than a frame. -->
+    <path
+        android:fillColor="#FF000000"
+        android:fillAlpha="0.3"
+        android:pathData="M6,2h9l5,5v13c0,1.1 -0.9,2 -2,2H6c-1.1,0 -2,-0.9 -2,-2V4c0,-1.1 0.9,-2 2,-2z" />
+    <!-- Broken guide lines: the marks you follow, not a picture. -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M7,10h4v1.6H7zM13,10h4v1.6h-4zM7,14h4v1.6H7zM13,14h4v1.6h-4zM7,18h10v1.6H7z" />
+</vector>

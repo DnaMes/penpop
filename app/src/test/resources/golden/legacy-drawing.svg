@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="8" height="8" viewBox="0 0 8 8">
+  <title>PenPop Drawing</title>
+  <desc>Exported from PenPop</desc>
+  <rect width="100%" height="100%" fill="#ffffff" />
+  <g id="Farbe" opacity="1.0">
+    <image width="8" height="8" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAAAAPSURBVBiVY2AYBQwMDAwAAQgAAX1Bpc4AAAAASUVORK5CYII=" />
+  </g>
+  <g id="Linien" opacity="1.0">
+    <image width="8" height="8" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAAAASSURBVBiVYxBUMv7PQAgMf0UAtocLKXXxHVoAAAAASUVORK5CYII=" />
+  </g>
+</svg>
