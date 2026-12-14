@@ -40,4 +40,23 @@ class WindowSizeTest {
         assertThat(WindowSize.sidePx(sideDp = 300, densityDpi = 0, fallbackDensity = 2f, displayPx = 1600))
             .isEqualTo(600)
     }
+
+    @Test
+    fun `paper keeps the view width while the menus stay on screen`() {
+        // The reopened-drawing strip (#5): the window is wider than the view by the rail.
+        assertThat(WindowSize.paperWidthPx(viewWidth = 1812, windowWidth = 1920, menusResizeCanvas = false))
+            .isEqualTo(1812)
+    }
+
+    @Test
+    fun `paper grows to the window when the menus step aside while drawing`() {
+        assertThat(WindowSize.paperWidthPx(viewWidth = 1812, windowWidth = 1920, menusResizeCanvas = true))
+            .isEqualTo(1920)
+    }
+
+    @Test
+    fun `paper never shrinks below the view`() {
+        assertThat(WindowSize.paperWidthPx(viewWidth = 1920, windowWidth = 1812, menusResizeCanvas = true))
+            .isEqualTo(1920)
+    }
 }

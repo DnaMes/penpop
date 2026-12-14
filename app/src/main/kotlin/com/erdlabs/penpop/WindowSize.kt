@@ -33,6 +33,15 @@ object WindowSize {
         return (sideDp * density).toInt()
     }
 
+    /**
+     * Width of the paper a drawing gets: the view's own width, grown to the
+     * window only when the menus leave the layout while drawing (the view is
+     * then narrower than the paper will be). One rule for a new drawing and for
+     * a reopened one, so a saved picture never changes size when it is loaded.
+     */
+    fun paperWidthPx(viewWidth: Int, windowWidth: Int, menusResizeCanvas: Boolean): Int =
+        maxOf(viewWidth, if (menusResizeCanvas) windowWidth else 0)
+
     fun widthPx(resources: Resources): Int = resources.configuration.let { c ->
         val m = resources.displayMetrics
         sidePx(c.screenWidthDp, c.densityDpi, m.density, m.widthPixels)

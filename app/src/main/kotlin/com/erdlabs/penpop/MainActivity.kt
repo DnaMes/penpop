@@ -411,13 +411,22 @@ private fun PaintScreen(
                 // fills. Reported as the picture being "cut off left and
                 // right". Existing pixels are copied unscaled; see
                 // Drawing.expandedTo for why rescaling is not an option.
-                // Full display WIDTH — the rail is showing right now, so the
-                // view is narrower than the paper needs to be — but the view's
-                // own HEIGHT, because the top bar genuinely is not available.
-                // Getting either wrong leaves the drawing fitted below 1:1 and
-                // the dead bands come straight back; see
-                // DrawingView.onSizeChanged.
-                val w = maxOf(target.width, target.resources.displayMetrics.widthPixels)
+                // The same width a new drawing gets (WindowSize.paperWidthPx):
+                // the view's own, the window's only when the rail steps aside
+                // while drawing. Growing to the display regardless left a blank,
+                // unfilled strip on every reopened picture (#5). The HEIGHT is
+                // the view's own, because the top bar genuinely is not
+                // available. Getting either wrong leaves the drawing fitted
+                // below 1:1 and the dead bands come straight back; see
+                // DrawingView.onSizeChanged. A picture saved under another
+                // layout (the other orientation, or the "hide menus" setting
+                // flipped since) still grows to the paper this layout needs,
+                // or the view would show dead bands the moment the rail steps
+                // aside. That blank paper is the trade-off documented on
+                // Drawing.expandedTo, not the fill stopping short of the edge.
+                val w = WindowSize.paperWidthPx(
+                    target.width, WindowSize.widthPx(target.resources), target.menusResizeCanvas,
+                )
                 val h = target.height
                 if (w > 0 && h > 0) loaded.expandedTo(w, h) else loaded
             }
@@ -428,9 +437,8 @@ private fun PaintScreen(
                 // Full display width, not the view's current width: the rail is
                 // a sibling and is showing right now, so the view is narrower
                 // than the paper should be. See DrawingView.onSizeChanged.
-                val w = maxOf(
-                    target.width,
-                    if (target.menusResizeCanvas) target.resources.displayMetrics.widthPixels else 0,
+                val w = WindowSize.paperWidthPx(
+                    target.width, WindowSize.widthPx(target.resources), target.menusResizeCanvas,
                 ).takeIf { it > 0 } ?: return@LaunchedEffect
                 val h = target.height.takeIf { it > 0 } ?: return@LaunchedEffect
                 Drawing.createKidMode(w, h, prefs.paperColour.argb, prefs.paperPattern)
