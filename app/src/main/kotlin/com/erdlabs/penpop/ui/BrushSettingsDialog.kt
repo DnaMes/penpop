@@ -10,9 +10,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -63,7 +66,7 @@ fun BrushSettingsDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        modifier = modifier,
+        modifier = modifier.dialogSafeFrame(),
         title = {
             Text(
                 text = stringResource(R.string.brush_dialog_title),
@@ -71,9 +74,16 @@ fun BrushSettingsDialog(
             )
         },
         text = {
+            // Short landscape (960x600 dp and below): without a height-capped
+            // scroll the smoothing row is clipped by the dialog's bottom edge.
+            val scroll = rememberScrollState()
             Column(
                 verticalArrangement = Arrangement.spacedBy(16.dp),
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(max = dialogBodyMaxHeight())
+                    .verticalScroll(scroll)
+                    .fadingBottomEdge(scroll),
             ) {
                 // Brush preset selector cards
                 Text(
@@ -215,14 +225,14 @@ fun BrushSettingsDialog(
                         )
                         val stabilizationPercent = (selectedStabilization * 100).toInt()
                         val stabilizationLabel = when {
-                            selectedStabilization <= 0.05f -> stringResource(R.string.brush_stabilization_off)
+                            selectedStabilization <= 0.05f -> stringResource(R.string.brush_stabilization_off, 0)
                             selectedStabilization < 0.35f ->
                                 stringResource(R.string.brush_stabilization_light, stabilizationPercent)
                             selectedStabilization < 0.65f ->
                                 stringResource(R.string.brush_stabilization_medium, stabilizationPercent)
                             selectedStabilization < 0.90f ->
                                 stringResource(R.string.brush_stabilization_strong, stabilizationPercent)
-                            else -> stringResource(R.string.brush_stabilization_max)
+                            else -> stringResource(R.string.brush_stabilization_max, 100)
                         }
                         Text(
                             text = stabilizationLabel,

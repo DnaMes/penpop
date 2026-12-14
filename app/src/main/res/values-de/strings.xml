@@ -240,11 +240,11 @@
     <string name="brush_opacity_value">%1$d %%</string>
     <string name="brush_opacity_description">Deckkraft %1$d Prozent</string>
     <string name="brush_stabilization_label">Glättung (Zitterschutz)</string>
-    <string name="brush_stabilization_off">Aus (0%%)</string>
+    <string name="brush_stabilization_off">Aus (%1$d%%)</string>
     <string name="brush_stabilization_light">Leicht (%1$d%%)</string>
     <string name="brush_stabilization_medium">Mittel (%1$d%%)</string>
     <string name="brush_stabilization_strong">Stark (%1$d%%)</string>
-    <string name="brush_stabilization_max">Maximal (100%%)</string>
+    <string name="brush_stabilization_max">Maximal (%1$d%%)</string>
     <string name="brush_stabilization_description">Strichstabilisierung %1$d Prozent</string>
     <string name="brush_preview_summary">Größe: %1$d dp • Deckkraft: %2$d%% • Glättung: %3$d%%</string>
 

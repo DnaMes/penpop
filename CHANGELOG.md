@@ -10,6 +10,13 @@ file in this label, is in English.
 
 ## [Unreleased]
 
+### Fixed
+
+- The smoothing label in the brush menu read "Off (0%%)" and "Maximum (100%%)"; it now shows a single percent sign. (#3)
+- The brush menu no longer cuts off the smoothing slider on a wide, short screen; the menu scrolls when it does not fit. (#4)
+
+
+
 ## [0.9.0] — 2026-12-14
 
 ### Changed

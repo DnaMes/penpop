@@ -289,14 +289,16 @@
     <!-- %1$d is the opacity as a percentage. -->
     <string name="brush_opacity_description">Opacity %1$d percent</string>
     <string name="brush_stabilization_label">Smoothing (tremor reduction)</string>
-    <string name="brush_stabilization_off">Off (0%%)</string>
+    <!-- %1$d is the smoothing level as a percentage (always 0 here). -->
+    <string name="brush_stabilization_off">Off (%1$d%%)</string>
     <!-- %1$d is the smoothing level as a percentage. -->
     <string name="brush_stabilization_light">Light (%1$d%%)</string>
     <!-- %1$d is the smoothing level as a percentage. -->
     <string name="brush_stabilization_medium">Medium (%1$d%%)</string>
     <!-- %1$d is the smoothing level as a percentage. -->
     <string name="brush_stabilization_strong">Strong (%1$d%%)</string>
-    <string name="brush_stabilization_max">Maximum (100%%)</string>
+    <!-- %1$d is the smoothing level as a percentage (always 100 here). -->
+    <string name="brush_stabilization_max">Maximum (%1$d%%)</string>
     <!-- %1$d is the smoothing level as a percentage. -->
     <string name="brush_stabilization_description">Stroke stabilization %1$d percent</string>
     <!-- %1$d is size in dp, %2$d is opacity as a percentage, %3$d is smoothing as a percentage. -->
