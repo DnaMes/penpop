@@ -446,8 +446,12 @@ private fun PaintScreen(
             if (target.replaceDrawingAndWait(candidate)) {
                 // The pill undoes a fill in the drawing that was open; it means
                 // nothing on a new or another picture (#6). Compared by id
-                // because this effect also re-runs for the picture that is
-                // already open, right after a large fill.
+                // because the effect restarts whenever its keys change, and a
+                // new view for the picture that is already open would otherwise
+                // drop a pill that still applies. A large fill does NOT restart
+                // it: neither the fill nor the pill is a key (#8, measured on a
+                // device). The only same-id restart seen is at startup, once the
+                // view exists.
                 if (liveId.value != drawingId) showFloodUndoPill = false
                 current.set(drawingId)
                 liveId.value = drawingId
