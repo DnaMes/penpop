@@ -53,7 +53,7 @@ class CanvasLockOnDeviceTest {
      * Waits until the node is on screen, then asserts it. On the slow CI emulator
      * the pull tab exists in the tree but is not yet displayed right after the
      * lock (the CI log of two runs: "Unlock paper is not displayed" at the first
-     * check), while an emulator never shows that.
+     * check), while a fast local emulator never shows that.
      */
     private fun androidx.compose.ui.test.SemanticsNodeInteraction.awaitDisplayed() {
         try {
@@ -66,8 +66,8 @@ class CanvasLockOnDeviceTest {
 
     @Test
     fun toggling_lock_hides_top_bar_shows_pull_tab_and_unlocks_via_overlay() {
-        // This test fails now and then on the slow CI emulator and never on the
-        // emulator. When it does, the log has to say what was on screen, so the
+        // This test fails now and then on the slow CI emulator and never on a
+        // fast local emulator. When it does, the log has to say what was on screen, so the
         // semantics tree is attached to the failure.
         try {
             runLockToggle()

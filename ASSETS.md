@@ -35,7 +35,9 @@ revised icon is a copy plus a resize, with no rename step to get wrong.
 | `app/src/test/resources/golden/legacy-drawing.svg` | Golden fixture written by PenPop's own vector exporter (commit 69d2109) and read by `VectorSvgExportTest.kt` | GPL-3.0-or-later, copyright retained | no |
 | `docs/measurements/*.png`, `docs/measurements/*.svg` (28) | Screenshots and one exported SVG captured from PenPop itself, for the measurement notes in `docs/measurements/` | GPL-3.0-or-later, copyright retained | no |
 | `docs/screenshots/*.png` (7) | Screenshots of PenPop itself for the README, captured 2026-12-14 on an Android 13 emulator at 1920x1200, system bars cropped, scaled to 1280 px | GPL-3.0-or-later, copyright retained | no |
-| `app/src/main/res/**` | Derived from the above | GPL-3.0-or-later | no |
+| `app/src/main/res/drawable/` vector icons: ic_brush_charcoal, ic_brush_fountain_pen, ic_brush_pencil, ic_clear, ic_export, ic_light_mode, ic_lock, ic_lock_open, ic_more, ic_reference_image, ic_screen_rotation, ic_shape_circle, ic_shape_line, ic_shape_rectangle, ic_shape_triangle, ic_snap, ic_tune, ic_visibility | Taken from or drawn after [Google Material Icons](https://github.com/google/material-design-icons) (path data on Material's 24-unit grid, some adapted) | Apache-2.0, © Google; licence text in `LICENSES/Apache-2.0.txt` | no (Apache-2.0 asks for the licence text, not an on-screen credit) |
+| `app/src/main/res/drawable/` vector icons: ic_brush_paintbrush, ic_dark_mode, ic_eyedropper, ic_fit_screen, ic_layers, ic_point_snap, ic_recolour, ic_share_out, ic_symmetry, ic_template, ic_text, splash_empty | Drawn for PenPop; each file says so or explains its shape in a comment | GPL-3.0-or-later, copyright retained | no |
+| Other files under `app/src/main/res/**` | Derived from the rows above, or plain resource values (strings, colours, themes) | GPL-3.0-or-later | no |
 
 ## Integrity
 

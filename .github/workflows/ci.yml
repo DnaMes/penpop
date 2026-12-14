@@ -19,7 +19,9 @@ on:
     paths-ignore: ["**.md", ".parachute/**", "docs/**"]
 
 # One run per ref at a time. A newer push on a pull request stops the running
-# one; a run on main or a tag finishes, so every commit gets a result.
+# one. On main or a tag a running run finishes, but GitHub keeps only the newest
+# pending run per group, so a commit pushed while another waits may get no run
+# of its own; the newer run covers it.
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -57,7 +59,10 @@ jobs:
           set -euo pipefail
           apk=$(find app/build/outputs/apk/debug -name '*.apk' | head -1)
           aapt=$(find "$ANDROID_HOME/build-tools" -name aapt2 | sort -V | tail -1)
-          perms=$("$aapt" dump permissions "$apk" \
+          # aapt2 runs on its own so that a failure to read the APK fails the step;
+          # only "no other permission" (grep finding nothing) is allowed.
+          dump=$("$aapt" dump permissions "$apk")
+          perms=$(printf '%s\n' "$dump" \
             | grep 'uses-permission' \
             | grep -v 'DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION' || true)
           if [ -n "$perms" ]; then

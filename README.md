@@ -329,6 +329,10 @@ other.
 GPL-3.0-or-later, see [LICENSE](LICENSE).
 Copyright (C) 2026 André Semek (erdlabs).
 
+Some toolbar icons are taken from or drawn after Google's Material Icons, which
+are under the Apache License 2.0 ([LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt)).
+[ASSETS.md](ASSETS.md) lists the origin and licence of every image in the repository.
+
 ## Contributing
 
 Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for

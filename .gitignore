@@ -18,3 +18,9 @@ build/
 
 # Local git hooks (the label identity guard) are installed per checkout, not shipped.
 .githooks/
+
+# Agent working notes and tool caches, never part of the project.
+.parachute/
+.agents/
+.commandcode/
+__pycache__/

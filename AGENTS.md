@@ -71,14 +71,15 @@ ANDROID_SERIAL=emulator-5554 ./gradlew :app:connectedDebugAndroidTest
 ## Checks
 
 ```bash
-scripts/check.sh                 # unit tests, then device tests if a device is available
+scripts/check.sh                 # unit tests, then device tests on a lone emulator
 scripts/check.sh --quick         # unit tests only
 scripts/check.sh --serial X      # device tests on device X
 ```
 
 `scripts/check.sh` picks the device from `--serial`, else `ANDROID_SERIAL`, else
-the one attached device. With several attached devices and neither set, it skips
-the device stage. A stage that did not run is reported as **skip**, never as a
+the one attached emulator (`emulator-*`). A physical device is used only when it
+is named, because a run reinstalls the app and can erase its drawings. Otherwise
+it skips the device stage. A stage that did not run is reported as **skip**, never as a
 pass. The exit code is the number of failed stages.
 
 Maintainers also run the label's own preflight checks (permissions in the built

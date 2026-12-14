@@ -37,7 +37,8 @@ Check the signer of the built APK. It must show the upload certificate, not the
 debug certificate:
 
 ```sh
-"$ANDROID_HOME"/build-tools/<version>/apksigner verify --print-certs app/build/outputs/apk/release/app-release.apk
+bt="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+"$bt/apksigner" verify --print-certs app/build/outputs/apk/release/app-release.apk
 ```
 
 Android refuses an update signed with a different key, and uninstalling removes
@@ -63,7 +64,7 @@ release notes.
       `aapt2 dump xmltree app/build/outputs/apk/release/app-release.apk --file AndroidManifest.xml`.
 - [ ] Every PNG in the repository starts with `89 50 4e 47`:
       `git ls-files '*.png' | while read -r f; do head -c 4 "$f" | od -An -tx1; done | sort | uniq -c`
-      shows one line.
+      shows exactly one line, and that line ends in `89 50 4e 47`.
 - [ ] German and English strings match: `StringResourceParityTest` passes.
 - [ ] The release APK was installed on a device and started: the start sequence
       runs, and Settings > About shows the version without a commit suffix.
