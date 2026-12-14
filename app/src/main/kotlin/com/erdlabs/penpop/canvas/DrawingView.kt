@@ -780,7 +780,7 @@ class DrawingView(context: Context) : FrameLayout(context) {
             // Together they make the document exactly the shape of the area it
             // is drawn into, so the fit scale is 1 and no band exists at all.
             drawing = Drawing.createKidMode(
-                maxOf(w, if (menusResizeCanvas) availableWidth() else 0), h, newDrawingPaper, newDrawingPattern,
+                WindowSize.paperWidthPx(w, availableWidth(), menusResizeCanvas), h, newDrawingPaper, newDrawingPattern,
             )
             drawingSizedToView = true
         }
