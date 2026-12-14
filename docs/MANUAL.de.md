@@ -233,6 +233,10 @@ Der Farbeimer ist für Umrisse aus der Hand gebaut, die selten perfekt sind:
 Wenn die Farbe durch eine Lücke läuft, tippe auf **Zurück**, ziehe mit dem Stift einen
 kurzen Strich über die Öffnung und fülle noch einmal.
 
+Nach einer sehr großen Füllung schwebt ein **Zurück**-Knopf über dem Bild, damit du sie mit
+einem Tippen rückgängig machen kannst. Er verschwindet, sobald du malst, rückgängig machst,
+wiederherstellst, alles löschst oder ein neues oder anderes Bild öffnest.
+
 ---
 
 ## Formen, Text und Spiegeln
@@ -269,7 +273,9 @@ Schmetterlings. Schalte es im Pinselmenü ein. Standardmäßig ist es aus.
 
 *Bildschirmfoto mit englischer Oberfläche.*
 
-Das Spiegeln betrifft **Pinselstriche**. Formen und der Radierer werden nicht gespiegelt.
+Das Spiegeln betrifft **Pinselstriche**. Der Farbeimer, Formen, Text und der Radierer
+werden nicht gespiegelt. Eine Füllung geht dorthin, wo du tippst, und die andere Hälfte
+hat ihre eigene Umrandung zum Ausmalen.
 
 ---
 
