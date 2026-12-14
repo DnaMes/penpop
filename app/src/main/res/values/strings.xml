@@ -63,7 +63,7 @@
     <string name="tip_point_snap">New lines and shapes catch on the ends and corners of what you already drew, so you can join them.</string>
     <string name="rail_symmetry_on">Mirror drawing: on</string>
     <string name="rail_symmetry_off">Mirror drawing: off</string>
-    <string name="tip_symmetry">Everything you draw is copied to the other side of the page, like a butterfly\'s wings.</string>
+    <string name="tip_symmetry">Your brush strokes are copied to the other side of the page, like a butterfly\'s wings.</string>
     <string name="tip_brush_settings">Choose the brush type (pen, paintbrush, pencil, charcoal, fountain pen) and how see-through the colour is.</string>
     <string name="tip_more_colours">Opens all colours, so you can pick or mix exactly the one you want.</string>
     <string name="tip_shapes">Opens a small menu: draw a straight line, a rectangle or a circle.</string>
@@ -452,7 +452,7 @@
     <string name="mode_kid_title">Kids</string>
     <string name="mode_kid_subtitle">Simple &amp; distraction-free with big buttons and pure drawing fun.</string>
     <string name="mode_pro_title">Pro</string>
-    <string name="mode_pro_subtitle">All tools unlocked: layers, reference images, and detailed controls.</string>
+    <string name="mode_pro_subtitle">Everything in Kids, plus layers to paint on separately.</string>
     <string name="mode_always_ask">Always ask when starting PenPop</string>
     <string name="settings_ask_mode_on_startup">Ask for mode at startup</string>
     <string name="settings_choose_mode">Switch mode (Kids / Pro)</string>

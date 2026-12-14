@@ -53,7 +53,7 @@
     <string name="tip_point_snap">Neue Linien und Formen rasten an den Enden und Ecken von dem ein, was schon gemalt ist, so kannst du sie verbinden.</string>
     <string name="rail_symmetry_on">Spiegeln: an</string>
     <string name="rail_symmetry_off">Spiegeln: aus</string>
-    <string name="tip_symmetry">Alles, was du malst, erscheint auch auf der anderen Seite des Blatts, wie die Flügel eines Schmetterlings.</string>
+    <string name="tip_symmetry">Was du mit dem Pinsel malst, erscheint auch auf der anderen Seite des Blatts, wie die Flügel eines Schmetterlings.</string>
     <string name="tip_brush_settings">Wähle die Pinselart (Filzstift, Malpinsel, Bleistift, Kohle, Füller) und wie durchsichtig die Farbe ist.</string>
     <string name="tip_more_colours">Öffnet alle Farben, damit du genau die richtige wählen oder mischen kannst.</string>
     <string name="tip_shapes">Öffnet ein kleines Menü: gerade Linie, Rechteck oder Kreis zeichnen.</string>
@@ -373,7 +373,7 @@
     <string name="mode_kid_title">Kind</string>
     <string name="mode_kid_subtitle">Einfach &amp; übersichtlich mit großen Knöpfen und purem Malspaß.</string>
     <string name="mode_pro_title">Profi</string>
-    <string name="mode_pro_subtitle">Alle Werkzeuge freigeschaltet: Ebenen, Vorlagenbilder und genaue Einstellungen.</string>
+    <string name="mode_pro_subtitle">Alles aus Kind, dazu Ebenen zum Übereinandermalen.</string>
     <string name="mode_always_ask">Beim Start von PenPop immer fragen</string>
     <string name="settings_ask_mode_on_startup">Beim Start nach Modus fragen</string>
     <string name="settings_choose_mode">Modus wechseln (Kind / Profi)</string>
