@@ -53,8 +53,9 @@ class ModeSelectionOnDeviceTest {
         compose.onNodeWithText(label(R.string.mode_dialog_title)).assertIsDisplayed()
 
         // Click Kid Mode card
-        val kidDescPrefix = label(R.string.mode_kid_title)
-        compose.onNodeWithContentDescription(kidDescPrefix, substring = true).assertIsDisplayed().performClick()
+        // The whole description: the Pro card's subtitle mentions Kids too.
+        val kidDesc = "${label(R.string.mode_kid_title)}: ${label(R.string.mode_kid_subtitle)}"
+        compose.onNodeWithContentDescription(kidDesc).assertIsDisplayed().performClick()
         compose.waitForIdle()
 
         assertThat(selectedPro).isFalse()
@@ -81,8 +82,8 @@ class ModeSelectionOnDeviceTest {
         compose.waitForIdle()
 
         // Click Pro Mode card
-        val proDescPrefix = label(R.string.mode_pro_title)
-        compose.onNodeWithContentDescription(proDescPrefix, substring = true).assertIsDisplayed().performClick()
+        val proDesc = "${label(R.string.mode_pro_title)}: ${label(R.string.mode_pro_subtitle)}"
+        compose.onNodeWithContentDescription(proDesc).assertIsDisplayed().performClick()
         compose.waitForIdle()
 
         assertThat(selectedPro).isTrue()
