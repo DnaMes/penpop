@@ -55,7 +55,7 @@ Download `penpop-<version>.apk` from the
 check the file against `SHA256SUMS` from the same release:
 
 ```sh
-sha256sum penpop-0.9.0.apk
+sha256sum -c SHA256SUMS --ignore-missing
 ```
 
 Open the APK on the tablet. Android asks once for permission to install from this

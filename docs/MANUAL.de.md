@@ -59,7 +59,7 @@ Lade `penpop-<Version>.apk` von der
 vorher mit `SHA256SUMS` aus derselben Veröffentlichung:
 
 ```sh
-sha256sum penpop-0.9.0.apk
+sha256sum -c SHA256SUMS --ignore-missing
 ```
 
 Öffne die APK auf dem Tablet. Android fragt einmal, ob Installationen aus dieser
