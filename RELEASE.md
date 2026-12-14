@@ -79,6 +79,29 @@ refuses a `v*` tag while any box in this file is unticked.
 - The GitHub release carries the signed APK, its SHA-256 and the changelog
       entries for the version.
 
+## Release 0.9.1 (2026-12-14)
+
+Fixes from the release QA of 0.9.0. Built from a fresh clone of this repository at
+the tagged commit.
+
+- [x] Unit tests: 714 tests, 0 failures (`./gradlew :app:testDebugUnitTest`).
+- [x] Device tests: 92 tests, 0 failed, 5 skipped on an Android 13 emulator.
+- [x] Screenshot baselines: `./gradlew :app:verifyRoborazziDebug` exit 0; the mode
+      dialog baselines were re-recorded for its corrected text.
+- [x] Release APK built from the clean clone: versionCode 901, versionName 0.9.1,
+      signer certificate SHA-256 `ec65fe2ab22c2cb4760cfb9794b50ea6d3bb583e55a6d89f36300415f65da448`
+      (the same upload key as 0.9.0).
+- [x] Permissions in the APK: only `com.erdlabs.penpop.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`.
+- [x] Manifest: not debuggable, `allowBackup=false`.
+- [x] PNG headers: 197 files, all `89 50 4e 47`.
+- [x] German and English strings match: `StringResourceParityTest` passes in the unit suite.
+- [x] Installed over 0.9.0 on an Android 13 emulator and started: the workspace
+      chooser shows the corrected Pro text, the package reports versionName 0.9.1.
+- [x] `README.md`, `CHANGELOG.md`, `PRIVACY.md` and `HANDOFF.md` describe 0.9.1.
+- [x] Annotated tag `v0.9.1` on the commit that was built.
+- [x] The GitHub release carries the signed APK, `SHA256SUMS`, the licence texts and
+      the changelog entries for 0.9.1.
+
 ## Release 0.9.0 (2026-12-14)
 
 Built from a fresh clone of this repository at the tagged commit.
