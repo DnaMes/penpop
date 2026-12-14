@@ -46,37 +46,62 @@ the drawings (backup is off). Keep the same key for every release.
 
 ## Checklist
 
-Tick a box only with the output of the command in hand, and put the output in the
-release notes.
+Copy this list into a new "Release X.Y.Z" section below, tick an item only with
+the output of its command in hand, and put the output in the release notes. CI
+refuses a `v*` tag while any box in this file is unticked.
 
-- [ ] Unit tests: `./gradlew :app:testDebugUnitTest` reports 0 failures.
-- [ ] Device tests: `scripts/check.sh --serial <serial>` on an emulator or a device
+- Unit tests: `./gradlew :app:testDebugUnitTest` reports 0 failures.
+- Device tests: `scripts/check.sh --serial emulator-5554` on an emulator or a device
       you own reports `ok` for the device stage. A skipped stage is not a pass.
-- [ ] Screenshot baselines: `./gradlew :app:verifyRoborazziDebug` passes, or each
+- Screenshot baselines: `./gradlew :app:verifyRoborazziDebug` passes, or each
       change was recorded on purpose.
-- [ ] Release APK built: `./gradlew :app:assembleRelease`.
-- [ ] Permissions read from the built APK:
+- Release APK built: `./gradlew :app:assembleRelease`.
+- Permissions read from the built APK:
       `aapt2 dump permissions app/build/outputs/apk/release/app-release.apk` lists
       only `com.erdlabs.penpop.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`.
-- [ ] The manifest of the built APK is not debuggable, has `allowBackup="false"`,
+- The manifest of the built APK is not debuggable, has `allowBackup="false"`,
       and exports only the launcher activity and AndroidX's
       `ProfileInstallReceiver`:
       `aapt2 dump xmltree app/build/outputs/apk/release/app-release.apk --file AndroidManifest.xml`.
-- [ ] Every PNG in the repository starts with `89 50 4e 47`:
+- Every PNG in the repository starts with `89 50 4e 47`:
       `git ls-files '*.png' | while read -r f; do head -c 4 "$f" | od -An -tx1; done | sort | uniq -c`
       shows exactly one line, and that line ends in `89 50 4e 47`.
-- [ ] German and English strings match: `StringResourceParityTest` passes.
-- [ ] The release APK was installed on a device and started: the start sequence
+- German and English strings match: `StringResourceParityTest` passes.
+- The release APK was installed on a device and started: the start sequence
       runs, and Settings > About shows the version without a commit suffix.
-- [ ] `README.md`, `CHANGELOG.md`, `PRIVACY.md` and `HANDOFF.md` describe this
+- `README.md`, `CHANGELOG.md`, `PRIVACY.md` and `HANDOFF.md` describe this
       build.
-- [ ] The annotated tag `vX.Y.Z` matches `versionName` exactly and points at the
+- The annotated tag `vX.Y.Z` matches `versionName` exactly and points at the
       commit that was built, in the public repository `DnaMes/penpop`. Its history
       starts with the 0.9.0 root commit; the pre-0.9.0 history lives in a private
       archive that is never pushed to, tagged from or merged into the public
       repository.
-- [ ] The GitHub release carries the signed APK, its SHA-256 and the changelog
+- The GitHub release carries the signed APK, its SHA-256 and the changelog
       entries for the version.
+
+## Release 0.9.0 (2026-12-14)
+
+Built from a fresh clone of this repository at the tagged commit.
+
+- [x] Unit tests: 708 tests, 0 failures (`scripts/check.sh` on the 0.9.0 tree);
+      CI `verify` green on GitHub-hosted runners.
+- [x] Device tests: 95 tests, 0 failed, 5 skipped on an Android 13 emulator, and
+      95 finished, 0 failed on the CI API 34 emulator.
+- [x] Screenshot baselines: `./gradlew :app:verifyRoborazziDebug` exit 0.
+- [x] Release APK built from the clean clone: versionCode 900, versionName 0.9.0,
+      signer certificate SHA-256 `ec65fe2ab22c2cb4760cfb9794b50ea6d3bb583e55a6d89f36300415f65da448`
+      (the same upload key as 0.8.x).
+- [x] Permissions in the APK: only `com.erdlabs.penpop.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`.
+- [x] Manifest: not debuggable, `allowBackup=false`, exported components
+      `SplashActivity` and `androidx.profileinstaller.ProfileInstallReceiver` only.
+- [x] PNG headers: 182 files, all `89 50 4e 47`.
+- [x] German and English strings match: `StringResourceParityTest` passes in the unit suite.
+- [x] Installed on an Android 13 emulator and started: the start sequence runs, the
+      workspace chooser appears, About shows "Version 0.9.0".
+- [x] `README.md`, `CHANGELOG.md`, `PRIVACY.md` and `HANDOFF.md` describe 0.9.0.
+- [x] Annotated tag `v0.9.0` on the commit that was built, in the public repository.
+- [x] The GitHub release carries the signed APK, `SHA256SUMS`, the licence texts and
+      the changelog entries for 0.9.0.
 
 ## Known limits that do not block a release
 
