@@ -1,7 +1,21 @@
-# PenPop
+<p align="center">
+  <img src="docs/images/icon.png" width="128" alt="PenPop icon">
+</p>
 
-PenPop is a drawing app for Android tablets, made for stylus use and designed
-first for young children. It runs fully offline and asks for no permissions.
+<h1 align="center">PenPop</h1>
+
+<p align="center">
+  A drawing app for Android tablets and styluses, designed first for young children.
+</p>
+
+<p align="center">
+  <a href="https://github.com/DnaMes/penpop/actions/workflows/ci.yml"><img alt="CI status" src="https://github.com/DnaMes/penpop/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/DnaMes/penpop/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/DnaMes/penpop"></a>
+  <a href="LICENSE"><img alt="Licence: GPL-3.0-or-later" src="https://img.shields.io/github/license/DnaMes/penpop"></a>
+  <a href="#requirements"><img alt="Android 10 or later" src="https://img.shields.io/badge/Android-10%2B-3DDC84?logo=android&logoColor=white"></a>
+</p>
+
+PenPop runs fully offline and asks for no permissions.
 
 It exists because bucket fill in comparable open-source apps does not work
 reliably on hand-drawn shapes: the colour leaks across the canvas through a
@@ -11,21 +25,35 @@ white halo. PenPop treats reliable filling as the core feature.
 PenPop is a non-commercial hobby project of the [erdlabs](https://erdlabs.com)
 label. It is free software under GPL-3.0-or-later.
 
-![A drawing coloured in with the bucket fill: every closed area filled, no leaks](docs/screenshots/bucket-fill.png)
+![A finished drawing: a house, a sun and a fence, every closed area coloured in](docs/manual/02-overview.png)
 
-| | |
-|---|---|
-| ![Workspace chooser: Kids or Pro](docs/screenshots/workspace-chooser.png) | ![Brush menu with five brushes and mirror drawing](docs/screenshots/brush-menu.png) |
-| Choose a workspace: Kids (big buttons) or Pro (layers, reference images) | Five brushes, mirror drawing, size, opacity and smoothing |
-| ![Layers dialog in Pro mode](docs/screenshots/layers.png) | ![Dark app chrome with white paper](docs/screenshots/dark-mode.png) |
-| Pro mode: line and colour layers, up to four more | Dark mode for the app chrome; the paper keeps its colour |
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="docs/manual/01-workspace.png" alt="Start dialog: Kids or Pro"><br>Start: Kids or Pro</td>
+    <td align="center" width="33%"><img src="docs/manual/05-brush-menu.png" alt="Brush menu with five brushes"><br>Five brushes, with size, opacity and smoothing</td>
+    <td align="center" width="33%"><img src="docs/manual/17-mirror.png" alt="A butterfly drawn with mirror drawing"><br>Mirror drawing</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/manual/10-layers.png" alt="Layers dialog in Pro mode"><br>Pro mode: layers</td>
+    <td align="center"><img src="docs/manual/11-template.png" alt="Template dialog with 30 tracing templates"><br>30 tracing templates and your own photos</td>
+    <td align="center"><img src="docs/manual/16-dark-mode.png" alt="Dark app chrome with white paper"><br>Dark mode; the paper keeps its colour</td>
+  </tr>
+</table>
 
-Screenshots: the app on an Android 13 tablet-sized emulator (1920x1200).
+Screenshots show the 0.9.0 release build; the interface is shown in English.
 
 ## Status
 
 Version 0.9.0 is the first public release. What changed is in
 [CHANGELOG.md](CHANGELOG.md), and open items are in [HANDOFF.md](HANDOFF.md).
+
+## Manual
+
+An illustrated manual for parents and children covers the first start, every
+tool, saving and the grown-up settings:
+
+- [User manual (English)](docs/MANUAL.md)
+- [Anleitung (Deutsch)](docs/MANUAL.de.md)
 
 ## Features
 
@@ -38,8 +66,8 @@ Version 0.9.0 is the first public release. What changed is in
 - Straight lines, rectangles, circles and triangles, with snapping to the points
   already drawn.
 - Text, undo and redo, and mirror drawing from the brush menu.
-- Colouring pages: 24 outline templates to draw over, and reference images from
-  the gallery.
+- Tracing templates: 30 outline drawings to draw over, and your own photos as a
+  reference image.
 - Paper colour and pattern per drawing (lines, squares, big squares, dots,
   triangles).
 - Twelve quick colour swatches and a full colour mixer; a colour tool that picks
@@ -48,8 +76,9 @@ Version 0.9.0 is the first public release. What changed is in
 - Palm rejection that can be switched off.
 - Autosave with a multi-drawing gallery. Export and share as PNG or SVG; in SVG
   the lines of a drawing made with the stroke record are vector paths.
-- A start screen that asks for the workspace ("Kind oder Profi?"), a "fix the
-  sheet" mode that hides the bars, and a system screen-pinning mode for grown-ups.
+- A start question for the workspace, Kids or Pro ("Who is drawing today?"). A
+  "Lock paper" button hides the menus, and a system screen-pinning option in the
+  grown-up settings keeps the child in the app.
 - Light and dark theme, a settings screen, and an About dialog with the version.
 - German and English interface.
 
@@ -58,17 +87,20 @@ Version 0.9.0 is the first public release. What changed is in
 - Android 10 (API 29) or later. `minSdk` is 29, `targetSdk` is 36.
 - For a build from source: JDK 21 and the Android SDK with platform 37.
 
-## Install
+## Download and install
 
-Download `penpop-<version>.apk` from the
-[Releases](https://github.com/DnaMes/penpop/releases) page and check its
-SHA-256 against the value published with the release:
+Get the newest release from the
+[latest release page](https://github.com/DnaMes/penpop/releases/latest). Each release
+carries the signed APK, `penpop-<version>.apk`, and a `SHA256SUMS` file. Download both
+into the same folder and check the APK before you install it:
 
 ```sh
-sha256sum penpop-0.9.0.apk
+sha256sum -c SHA256SUMS --ignore-missing
 ```
 
-Then open the file on the device. Android asks once to allow installs from this
+The command prints `penpop-<version>.apk: OK` when the file is intact.
+
+Then open the APK on the device. Android asks once to allow installs from this
 source. Updates keep your drawings as long as the new APK is signed with the same
 key as the one installed; a different key means a reinstall, and a reinstall
 removes the drawings because backup is off.
@@ -348,5 +380,6 @@ kleine Kinder. Sie arbeitet ohne Netzwerk und fordert keine Berechtigungen an. D
 gibt es auf Deutsch und Englisch.
 
 PenPop ist ein nicht-kommerzielles Hobbyprojekt des erdlabs-Labels und steht unter
-der GPL-3.0-or-later. Installation: die APK aus den Releases laden, die SHA-256-Summe
-prüfen und installieren. Mitarbeit: siehe [CONTRIBUTING.md](CONTRIBUTING.md).
+der GPL-3.0-or-later. Installation: die APK und `SHA256SUMS` aus dem neuesten Release laden,
+mit `sha256sum -c SHA256SUMS --ignore-missing` prüfen und installieren. Anleitung für Eltern
+und Kinder: [docs/MANUAL.de.md](docs/MANUAL.de.md). Mitarbeit: siehe [CONTRIBUTING.md](CONTRIBUTING.md).
