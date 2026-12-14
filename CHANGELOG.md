@@ -15,8 +15,11 @@ file in this label, is in English.
 - The smoothing label in the brush menu read "Off (0%%)" and "Maximum (100%%)"; it now shows a single percent sign. (#3)
 - The brush menu no longer cuts off the smoothing slider on a wide, short screen; the menu scrolls when it does not fit. (#4)
 - A picture you saved and reopened no longer gets a blank strip along its right edge where the colour stopped short. Reopened pictures keep the paper size they were made with. (#5)
+- The floating "Back" button after a very large fill now disappears when you start a new picture, open another one, redo or clear. (#6)
 
+### Documented
 
+- Mirror drawing copies brush strokes only; the bucket is not mirrored. This is on purpose and is now in the manual. (#7)
 
 ## [0.9.0] — 2026-12-14
 

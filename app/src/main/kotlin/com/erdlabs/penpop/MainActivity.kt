@@ -442,6 +442,11 @@ private fun PaintScreen(
                 Drawing.createKidMode(w, h, prefs.paperColour.argb, prefs.paperPattern)
             }
             if (target.replaceDrawingAndWait(candidate)) {
+                // The pill undoes a fill in the drawing that was open; it means
+                // nothing on a new or another picture (#6). Compared by id
+                // because this effect also re-runs for the picture that is
+                // already open, right after a large fill.
+                if (liveId.value != drawingId) showFloodUndoPill = false
                 current.set(drawingId)
                 liveId.value = drawingId
                 onDocumentPaired(drawingId)
@@ -517,7 +522,7 @@ private fun PaintScreen(
                 }
             } else null,
             onUndo = { commitPendingText(); showFloodUndoPill = false; view?.undo() },
-            onRedo = { commitPendingEdits(); view?.redo() },
+            onRedo = { commitPendingEdits(); showFloodUndoPill = false; view?.redo() },
             onNew = {
                 commitPendingEdits()
                 if (view?.canChangeDocument() != false) {
@@ -1046,7 +1051,10 @@ private fun PaintScreen(
             text = { Text(stringResource(R.string.clear_confirm_body)) },
             confirmButton = {
                 TextButton(onClick = {
-                    if (view?.clearCanvas() != false) showClearConfirmation = false
+                    if (view?.clearCanvas() != false) {
+                        showClearConfirmation = false
+                        showFloodUndoPill = false
+                    }
                 }) { Text(stringResource(R.string.clear_confirm_confirm)) }
             },
             dismissButton = {
