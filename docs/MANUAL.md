@@ -220,6 +220,10 @@ The fill is built for hand-drawn outlines, which are rarely perfect:
 If the colour escapes through a gap, tap **Back**, draw a short line across the
 opening with the pen, and fill again.
 
+After a very large fill a **Back** button floats over the picture for one-tap
+recovery. It goes away when you draw, undo, redo, clear everything, or start or open
+another picture.
+
 ---
 
 ## Shapes, text and mirror drawing
@@ -252,7 +256,9 @@ wings of a butterfly. Switch it on in the brush menu. It is off by default.
 
 ![A butterfly made with mirror drawing](manual/17-mirror.png)
 
-Mirror drawing covers **brush strokes**. Shapes and the eraser are not mirrored.
+Mirror drawing covers **brush strokes**. The bucket, shapes, text and the eraser are
+not mirrored. A fill goes where you tap, and the other half has its own outline to
+colour in.
 
 ---
 
