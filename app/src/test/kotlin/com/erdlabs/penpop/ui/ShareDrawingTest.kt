@@ -5,6 +5,9 @@ package com.erdlabs.penpop.ui
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import com.erdlabs.penpop.document.Drawing
+import com.erdlabs.penpop.export.DrawingExporter
+import com.erdlabs.penpop.export.ExportFormat
+import com.erdlabs.penpop.export.ExportOptions
 import com.erdlabs.penpop.persistence.DrawingStore
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.runBlocking
@@ -46,5 +49,44 @@ class ShareDrawingTest {
         }
 
         assertThat(thrown).isNotNull()
+    }
+
+    @Test
+    fun repeatedExportsOverwriteInsteadOfAccumulatingFiles() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val exports = File(context.filesDir, "exports")
+        exports.deleteRecursively()
+        val drawing = Drawing.createKidMode(20, 16)
+
+        try {
+            val first = DrawingExporter.exportToCache(context, drawing, ExportOptions(format = ExportFormat.PNG))
+            val second = DrawingExporter.exportToCache(context, drawing, ExportOptions(format = ExportFormat.SVG))
+            val third = DrawingExporter.exportToCache(context, drawing, ExportOptions(format = ExportFormat.PNG))
+
+            assertThat(first.name).isEqualTo("PenPop_export.png")
+            assertThat(second.name).isEqualTo("PenPop_export.svg")
+            assertThat(third.name).isEqualTo("PenPop_export.png")
+            assertThat(exports.listFiles()?.map { it.name }).containsExactly("PenPop_export.png")
+        } finally {
+            exports.deleteRecursively()
+        }
+    }
+
+    @Test
+    fun clearExportsRemovesSharedFiles() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val exports = File(context.filesDir, "exports")
+        exports.deleteRecursively()
+        val drawing = Drawing.createKidMode(20, 16)
+
+        try {
+            DrawingExporter.exportToCache(context, drawing, ExportOptions(format = ExportFormat.PNG))
+            assertThat(exports.listFiles()).isNotEmpty()
+
+            DrawingExporter.clearExports(context)
+            assertThat(exports.listFiles()?.toList().orEmpty()).isEmpty()
+        } finally {
+            exports.deleteRecursively()
+        }
     }
 }

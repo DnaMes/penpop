@@ -221,7 +221,7 @@ private fun PaintScreen(
     isDarkMode: Boolean = false,
     onToggleDarkMode: () -> Unit = {},
     onViewCreated: (DrawingView) -> Unit,
-    onDocumentPaired: (String) -> Unit = {},
+    onDocumentPaired: (String?) -> Unit = {},
     registerTextCommit: (() -> Unit) -> Unit = {},
 ) {
     // Held across recompositions so the drawing and its history survive.
@@ -1000,7 +1000,11 @@ private fun PaintScreen(
                     // that is running or queued must not write its files back after
                     // they are deleted; the new document is paired again below.
                     liveId.value = null
-                    autosaver.discardAndRun { store.deleteAll() }
+                    onDocumentPaired(null)
+                    autosaver.discardAndRun {
+                        store.deleteAll()
+                        DrawingExporter.clearExports(context)
+                    }
                     prefs.resetToDefaults()
                     drawingId = DrawingStore.newId()
                     showSettings = false

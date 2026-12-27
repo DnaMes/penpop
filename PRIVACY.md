@@ -50,9 +50,11 @@ When you press **Teilen**, PenPop flattens the current drawing into a single PNG
 or SVG file and hands it to Android's own share sheet, so **you** choose where it goes.
 
 The app itself uploads nothing. It only writes the file and asks the system to
-offer it. The file is written to one fixed name that is overwritten each time,
-and the permission granted to the receiving app covers the export folder only —
-sharing one picture cannot expose the others.
+offer it. The file is written to one fixed name (`PenPop_export.png` or
+`PenPop_export.svg`), replacing any previous share export in that folder, and
+using **Reset everything** removes it too. The permission granted to the
+receiving app covers the export folder only — sharing one picture cannot expose
+the others.
 
 ## Backup
 

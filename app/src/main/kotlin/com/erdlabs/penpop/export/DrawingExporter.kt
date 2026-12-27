@@ -22,6 +22,7 @@ import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.FileOutputStream
+import java.io.IOException
 import java.io.OutputStream
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -298,6 +299,9 @@ object DrawingExporter {
 
     /**
      * Exports drawing to a cache file for sharing.
+     *
+     * Reuses a fixed file name per format and clears any previous exports first
+     * so shared copies do not accumulate in app storage and match PRIVACY.md.
      */
     suspend fun exportToCache(
         context: Context,
@@ -305,13 +309,35 @@ object DrawingExporter {
         options: ExportOptions = ExportOptions(),
         io: CoroutineDispatcher = Dispatchers.IO,
     ): File = withContext(io) {
-        val dir = File(context.filesDir, "exports").apply { mkdirs() }
-        val file = File.createTempFile("PenPop_", options.format.extension, dir)
+        val dir = File(context.filesDir, EXPORTS_DIR)
+        if (dir.exists() && !dir.isDirectory) {
+            throw IOException("Exports path is not a directory: $dir")
+        }
+        dir.mkdirs()
+        dir.listFiles()?.forEach { it.deleteRecursively() }
+        val file = File(dir, "$SHARE_FILE_BASE${options.format.extension}")
         FileOutputStream(file).use { stream ->
             writeToStream(drawing, options, stream)
         }
         file
     }
+
+    /**
+     * Removes any temporary files left in the share export folder.
+     * Called on "reset everything" so flattened copies do not outlive deleted drawings.
+     */
+    suspend fun clearExports(
+        context: Context,
+        io: CoroutineDispatcher = Dispatchers.IO,
+    ) = withContext(io) {
+        val dir = File(context.filesDir, EXPORTS_DIR)
+        if (dir.isDirectory) {
+            dir.listFiles()?.forEach { it.deleteRecursively() }
+        }
+    }
+
+    private const val EXPORTS_DIR = "exports"
+    private const val SHARE_FILE_BASE = "PenPop_export"
 
     private fun blend(src: Int, dst: Int, a: Int): Int {
         val inv = 255 - a
