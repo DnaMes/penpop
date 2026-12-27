@@ -52,39 +52,43 @@ class ShareDrawingTest {
     }
 
     @Test
-    fun repeatedExportsOverwriteInsteadOfAccumulatingFiles() = runBlocking {
+    fun repeatedExportsOverwriteInsteadOfAccumulatingFiles() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val exports = File(context.filesDir, "exports")
         exports.deleteRecursively()
         val drawing = Drawing.createKidMode(20, 16)
 
         try {
-            val first = DrawingExporter.exportToCache(context, drawing, ExportOptions(format = ExportFormat.PNG))
-            val second = DrawingExporter.exportToCache(context, drawing, ExportOptions(format = ExportFormat.SVG))
-            val third = DrawingExporter.exportToCache(context, drawing, ExportOptions(format = ExportFormat.PNG))
+            runBlocking {
+                val first = DrawingExporter.exportToCache(context, drawing, ExportOptions(format = ExportFormat.PNG))
+                val second = DrawingExporter.exportToCache(context, drawing, ExportOptions(format = ExportFormat.SVG))
+                val third = DrawingExporter.exportToCache(context, drawing, ExportOptions(format = ExportFormat.PNG))
 
-            assertThat(first.name).isEqualTo("PenPop_export.png")
-            assertThat(second.name).isEqualTo("PenPop_export.svg")
-            assertThat(third.name).isEqualTo("PenPop_export.png")
-            assertThat(exports.listFiles()?.map { it.name }).containsExactly("PenPop_export.png")
+                assertThat(first.name).isEqualTo("PenPop_export.png")
+                assertThat(second.name).isEqualTo("PenPop_export.svg")
+                assertThat(third.name).isEqualTo("PenPop_export.png")
+                assertThat(exports.listFiles()?.map { it.name }).containsExactly("PenPop_export.png")
+            }
         } finally {
             exports.deleteRecursively()
         }
     }
 
     @Test
-    fun clearExportsRemovesSharedFiles() = runBlocking {
+    fun clearExportsRemovesSharedFiles() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val exports = File(context.filesDir, "exports")
         exports.deleteRecursively()
         val drawing = Drawing.createKidMode(20, 16)
 
         try {
-            DrawingExporter.exportToCache(context, drawing, ExportOptions(format = ExportFormat.PNG))
-            assertThat(exports.listFiles()).isNotEmpty()
+            runBlocking {
+                DrawingExporter.exportToCache(context, drawing, ExportOptions(format = ExportFormat.PNG))
+                assertThat(exports.listFiles()).isNotEmpty()
 
-            DrawingExporter.clearExports(context)
-            assertThat(exports.listFiles()?.toList().orEmpty()).isEmpty()
+                DrawingExporter.clearExports(context)
+                assertThat(exports.listFiles()?.toList().orEmpty()).isEmpty()
+            }
         } finally {
             exports.deleteRecursively()
         }
