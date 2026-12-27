@@ -154,7 +154,7 @@ licence change, going public, becoming playable. The full table and the reasons:
 erdlabs label repository. Check before you call the change done:
 
 ```sh
-python3 ~/projects/business/erdlabs/scripts/check-product-surfaces.py --slug penpop
+python3 "${ERDLABS_REPO:?set ERDLABS_REPO}/scripts/check-product-surfaces.py" --slug penpop
 ```
 
 Never hard-code this product's current version in site copy ("Version 1.2.3" or a bare "1.2.3" value): pages read it

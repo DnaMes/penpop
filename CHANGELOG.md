@@ -10,6 +10,11 @@ file in this label, is in English.
 
 ## [Unreleased]
 
+### Fixed
+
+- **"Reset everything" cannot bring back the open picture on pause.** The paired drawing ID is now cleared before deleting files, so pausing the app during a reset cannot write the old drawing back.
+- **Shared export files no longer pile up or survive a reset.** Sharing now replaces a single fixed export file (`PenPop_export.png` or `PenPop_export.svg`) instead of creating a new temp file each time, and "Reset everything" clears the export folder as well.
+
 ## [0.9.1] — 2026-12-14
 
 ### Fixed
