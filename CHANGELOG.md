@@ -10,6 +10,8 @@ file in this label, is in English.
 
 ## [Unreleased]
 
+## [0.9.2] — 2026-12-28
+
 ### Fixed
 
 - **"Reset everything" cannot bring back the open picture on pause.** The paired drawing ID is now cleared before deleting files, so pausing the app during a reset cannot write the old drawing back.

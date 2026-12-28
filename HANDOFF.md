@@ -6,6 +6,9 @@ https://github.com/DnaMes/penpop/issues
 
 ## Current version
 
+- **0.9.2** (`versionCode` 902), tagged `v0.9.2`: the reset race (a paused reset could
+  write the open drawing back) and share exports that piled up. Tracked in #10. It ships as a
+  signed APK on the GitHub release page. There is no store release.
 - **0.9.1** (`versionCode` 901), tagged `v0.9.1`: fixes found by the release QA of
   0.9.0 (issues #3 to #8 of this repository). It ships as a signed APK on the
   GitHub release page. There is no store release.
