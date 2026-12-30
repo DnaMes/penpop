@@ -33,6 +33,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.erdlabs.penpop.R
@@ -139,6 +140,7 @@ fun SizePickerInline(
     onPick: (Float) -> Unit,
     modifier: Modifier = Modifier,
     opacity: Float = 1.0f,
+    sliderWidth: Dp = 180.dp,
 ) {
     Row(
         modifier = modifier,
@@ -146,12 +148,10 @@ fun SizePickerInline(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         SizePreviewDot(sizeDp = selectedDp, colour = colour, opacity = opacity)
-        SizeSlider(selectedDp, onPick, Modifier.width(SIZE_INLINE_SLIDER_WIDTH))
+        SizeSlider(selectedDp, onPick, Modifier.width(sliderWidth))
         SizeBadge(selectedDp)
     }
 }
-
-private val SIZE_INLINE_SLIDER_WIDTH = 180.dp
 
 /**
  * Live preview of the current width, in the current colour and opacity.

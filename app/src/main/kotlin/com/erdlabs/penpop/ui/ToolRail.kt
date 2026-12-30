@@ -19,7 +19,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -52,6 +56,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.erdlabs.penpop.R
@@ -147,7 +152,7 @@ fun ToolRail(
             .width(railWidth)
             .fillMaxHeight()
             .background(MaterialTheme.colorScheme.surfaceVariant)
-            .windowInsetsPadding(WindowInsets.navigationBars)
+            .windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.End + WindowInsetsSides.Bottom))
             // Kept as a safety net, not as the layout: on a screen shorter than
             // two columns need, scrolling is still better than an unreachable
             // control. The assertion that it does not engage at 411 dp is in
@@ -250,7 +255,7 @@ private fun RailSection(content: @Composable () -> Unit) {
             .fillMaxWidth()
             .clip(RoundedCornerShape(Dimens.CORNER))
             .background(MaterialTheme.colorScheme.surface)
-            .padding(Dimens.GAP / 2),
+            .padding(horizontal = 4.dp, vertical = Dimens.GAP / 2),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Dimens.GAP / 2),
     ) {
@@ -274,7 +279,7 @@ private fun RailLabel(text: String) {
  * layout shows; the rail shows the longest prefix of [QUICK_TIERS] that fits, so
  * a roomy tablet gets twelve and a small phone keeps six.
  */
-private val QUICK_SWATCHES = listOf(
+internal val QUICK_SWATCHES = listOf(
     Swatch(R.string.colour_black, 0xFF000000.toInt()),
     Swatch(R.string.colour_white, 0xFFFFFFFF.toInt()),
     Swatch(R.string.colour_red, 0xFFE53935.toInt()),
@@ -301,7 +306,7 @@ private val QUICK_TIERS = listOf(12, 10, 8, QUICK_BASE)
  * in use, so a child navigates by shape.
  */
 @Composable
-private fun ColourToolsButton(tool: ToolKind, onTool: (ToolKind) -> Unit) {
+internal fun ColourToolsButton(tool: ToolKind, onTool: (ToolKind) -> Unit) {
     var open by remember { mutableStateOf(false) }
     val active = tool == ToolKind.EYEDROPPER || tool == ToolKind.RECOLOUR
     Box {
@@ -328,13 +333,15 @@ private fun ColourToolsButton(tool: ToolKind, onTool: (ToolKind) -> Unit) {
  * Slim colour strip with 6 curated primary swatches (2 columns x 3 rows).
  */
 @Composable
-private fun ColourStrip(
+internal fun ColourStrip(
     swatches: List<Swatch>,
     selected: Swatch,
     columns: Int,
     onPick: (Swatch) -> Unit,
     /** Shown as one more cell of the grid; see RailMetrics.Plan.moreColoursAsSwatch. */
     trailing: (@Composable () -> Unit)? = null,
+    swatchSize: Dp = Dimens.RAIL_SWATCH,
+    gap: Dp = Dimens.GAP / 2,
 ) {
     val cells = buildList<@Composable () -> Unit> {
         swatches.forEach { swatch ->
@@ -342,6 +349,7 @@ private fun ColourStrip(
                 RailSwatch(
                     swatch = swatch,
                     isSelected = swatch.argb == selected.argb,
+                    size = swatchSize,
                     onClick = { onPick(swatch) },
                 )
             }
@@ -349,11 +357,11 @@ private fun ColourStrip(
         trailing?.let { add(it) }
     }
     Column(
-        verticalArrangement = Arrangement.spacedBy(Dimens.GAP / 2),
+        verticalArrangement = Arrangement.spacedBy(gap),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         cells.chunked(columns).forEach { row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(Dimens.GAP / 2)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
                 row.forEach { cell -> cell() }
             }
         }
@@ -361,12 +369,12 @@ private fun ColourStrip(
 }
 
 @Composable
-private fun RailSwatch(swatch: Swatch, isSelected: Boolean, onClick: () -> Unit) {
+private fun RailSwatch(swatch: Swatch, isSelected: Boolean, size: Dp, onClick: () -> Unit) {
     // Resolved out here: a semantics block is not composable.
     val description = stringResource(R.string.rail_colour, swatch.name(LocalContext.current.resources))
     Box(
         modifier = Modifier
-            .size(Dimens.RAIL_SWATCH)
+            .size(size)
             .clip(CircleShape)
             .background(Color(swatch.argb))
             .border(
@@ -385,7 +393,7 @@ private fun RailSwatch(swatch: Swatch, isSelected: Boolean, onClick: () -> Unit)
 
 /** Opens the full colour picker dialog with an indicator of current colour. */
 @Composable
-private fun MoreColoursButton(selected: Swatch, onClick: () -> Unit) {
+internal fun MoreColoursButton(selected: Swatch, onClick: () -> Unit) {
     val description = stringResource(R.string.rail_more_colours, selected.name(LocalContext.current.resources))
     RailHelp(description, stringResource(R.string.tip_more_colours)) {
     Box(
@@ -454,7 +462,7 @@ private fun MoreColoursSwatch(selected: Swatch, onClick: () -> Unit) {
  * choice and says what it does, so nothing has to be guessed from an icon.
  */
 @Composable
-private fun ShapesButton(
+internal fun ShapesButton(
     tool: ToolKind,
     snappingEnabled: Boolean,
     pointSnappingEnabled: Boolean,
@@ -557,7 +565,7 @@ private fun SnappingCheck(active: Boolean) {
  * when the brush is already what is selected.
  */
 @Composable
-private fun BrushButton(
+internal fun BrushButton(
     tool: ToolKind,
     brushType: BrushType,
     @DrawableRes icon: Int,
@@ -610,7 +618,7 @@ private fun BrushButton(
 
 /** The rail icon for a brush type, shared by the button and its menu. */
 @DrawableRes
-private fun iconFor(type: BrushType): Int = when (type) {
+internal fun iconFor(type: BrushType): Int = when (type) {
     BrushType.PEN -> R.drawable.ic_brush
     BrushType.PAINTBRUSH -> R.drawable.ic_brush_paintbrush
     BrushType.PENCIL -> R.drawable.ic_brush_pencil
@@ -659,7 +667,7 @@ private fun ShapeMenuItem(
  * and every device test finds the button by it.
  */
 @Composable
-private fun RailButton(
+internal fun RailButton(
     label: String,
     description: String,
     @DrawableRes icon: Int,

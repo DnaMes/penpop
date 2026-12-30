@@ -145,9 +145,9 @@ object RailMetrics {
         require(toolCount >= 0) { "tool count must not be negative" }
         require(paletteTiers.isNotEmpty()) { "at least one palette tier is needed" }
 
-        val candidates = paletteTiers.map { Plan(1, 2, false, it) } + listOf(
-            Plan(2, 3, false, paletteTiers.last()),
-            Plan(2, 3, true, paletteTiers.last()),
+        val candidates = paletteTiers.map { Plan(1, 1, false, it) } + listOf(
+            Plan(2, 2, false, paletteTiers.last()),
+            Plan(2, 2, true, paletteTiers.last()),
             Plan(3, 3, true, paletteTiers.last()),
         )
 
@@ -177,6 +177,6 @@ object RailMetrics {
             // Nothing fits the height: take the shortest rail, so the least of
             // it is below the fold.
             ?: pool.minByOrNull { heightOf(it) }
-            ?: Plan(1, 2, false, paletteTiers.last())
+            ?: Plan(1, 1, false, paletteTiers.last())
     }
 }

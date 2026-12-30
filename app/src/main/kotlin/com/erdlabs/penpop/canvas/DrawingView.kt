@@ -14,6 +14,7 @@ import android.graphics.Rect
 import android.graphics.RectF
 import android.util.Log
 import android.view.MotionEvent
+import android.view.ViewConfiguration
 import androidx.input.motionprediction.MotionEventPredictor
 import android.widget.FrameLayout
 import com.erdlabs.penpop.BuildConfig
@@ -37,6 +38,7 @@ import com.erdlabs.penpop.fill.FillConfig
 import com.erdlabs.penpop.fill.FillResult
 import com.erdlabs.penpop.input.GestureSession
 import com.erdlabs.penpop.input.InputRouter
+import com.erdlabs.penpop.input.PointerKind
 import com.erdlabs.penpop.canvas.reference.ReferenceFitMode
 import com.erdlabs.penpop.canvas.reference.ReferenceImageHelper
 import kotlin.math.abs
@@ -703,15 +705,31 @@ class DrawingView(context: Context) : FrameLayout(context) {
      */
     var onDrawingGestureChanged: ((active: Boolean) -> Unit)? = null
 
-    /** Whether the canvas is in child-lock / distraction-free mode. */
-    var isCanvasLocked: Boolean = false
+    /** Full-screen drawing: a pointer held still calls [onHold] instead of drawing. */
+    var isFullScreen: Boolean = false
+        set(value) {
+            if (field == value) return
+            field = value
+            updateTransform(width, height) // the backdrop margin goes, see there
+        }
 
-    /** Fires when the user swipes down from the top edge in locked mode to reveal menus. */
-    var onSwipeFromTop: (() -> Unit)? = null
+    /** Fires, in view coordinates, when a pointer was held still in full screen. */
+    var onHold: ((viewX: Float, viewY: Float) -> Unit)? = null
 
-    private var topSwipeActive = false
-    private var topSwipeStartX = 0f
-    private var topSwipeStartY = 0f
+    /**
+     * Set once a pen was seen. From then on only the pen can call the palette: a
+     * resting hand is a finger held still, and it would open it all the time.
+     */
+    private var penSeen = false
+    private var holdX = 0f
+    private var holdY = 0f
+    private var holdSlop = 0f
+    private val hold = Runnable {
+        if (!gesture.isActive) return@Runnable
+        commitPendingShape() // a placed shape being moved is work, not a stray mark
+        discardActiveGesture()
+        onHold?.invoke(holdX, holdY)
+    }
 
     /**
      * True when the tool rail leaves the layout during a stroke, which makes
@@ -750,6 +768,7 @@ class DrawingView(context: Context) : FrameLayout(context) {
 
     override fun onDetachedFromWindow() {
         super.onDetachedFromWindow()
+        removeCallbacks(hold)
         // A view-sized bitmap (about 16 MB on the tablet) is not worth keeping for
         // a view nobody can see; it is rebuilt on the next zoom.
         sharpJob?.cancel()
@@ -807,7 +826,7 @@ class DrawingView(context: Context) : FrameLayout(context) {
      */
     private fun updateTransform(viewWidth: Int, viewHeight: Int) {
         if (viewWidth <= 0 || viewHeight <= 0) return
-        viewport.setSizes(viewWidth, viewHeight, drawing.width, drawing.height, dp(paperMarginDp))
+        viewport.setSizes(viewWidth, viewHeight, drawing.width, drawing.height, if (isFullScreen) 0f else dp(paperMarginDp))
         applyViewport()
     }
 
@@ -1006,13 +1025,16 @@ class DrawingView(context: Context) : FrameLayout(context) {
      */
     override fun onHoverEvent(event: MotionEvent): Boolean {
         inputRouter.onStylusHover(event)
+        if (event.getToolType(0) == MotionEvent.TOOL_TYPE_STYLUS) penSeen = true
         return super.onHoverEvent(event)
     }
 
     override fun onTouchEvent(event: MotionEvent): Boolean {
+        val action = event.actionMasked
+        // Anything but a move ends the wait, before every early return below.
+        if (action != MotionEvent.ACTION_MOVE) removeCallbacks(hold)
         if (fillInFlight) return true
 
-        val action = event.actionMasked
         val actionIndex = event.actionIndex
 
         // The guard sees every sample, including those of a gesture already
@@ -1036,33 +1058,10 @@ class DrawingView(context: Context) : FrameLayout(context) {
         // being mistaken for a stroke.
         if (handleViewportGesture(event)) return true
 
-        if (isCanvasLocked) {
-            when (action) {
-                MotionEvent.ACTION_DOWN -> {
-                    if (event.y <= dp(32f)) {
-                        topSwipeActive = true
-                        topSwipeStartX = event.x
-                        topSwipeStartY = event.y
-                    }
-                }
-                MotionEvent.ACTION_MOVE -> {
-                    if (topSwipeActive) {
-                        val dy = event.y - topSwipeStartY
-                        val dx = kotlin.math.abs(event.x - topSwipeStartX)
-                        if (dy > dp(24f) && dy > dx * 1.5f) {
-                            topSwipeActive = false
-                            discardActiveGesture()
-                            onSwipeFromTop?.invoke()
-                            return true
-                        } else if (dx > dp(20f) && dx > dy) {
-                            topSwipeActive = false
-                        }
-                    }
-                }
-                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
-                    topSwipeActive = false
-                }
-            }
+        if (action == MotionEvent.ACTION_MOVE &&
+            kotlin.math.hypot(event.x - holdX, event.y - holdY) > holdSlop
+        ) {
+            removeCallbacks(hold)
         }
 
         if (action == MotionEvent.ACTION_DOWN) {
@@ -1077,6 +1076,15 @@ class DrawingView(context: Context) : FrameLayout(context) {
             val pointerId = event.getPointerId(actionIndex)
             val kind = inputRouter.samplesFrom(event, actionIndex).last().kind
             gesture.begin(tool, kind, pointerId)
+            val isPen = kind == PointerKind.STYLUS || kind == PointerKind.ERASER
+            if (isPen) penSeen = true
+            if (isFullScreen && (isPen || !penSeen)) {
+                holdX = event.x
+                holdY = event.y
+                // Tighter for the pen, so a small detail drawn slowly stays a drawing.
+                holdSlop = if (isPen) dp(4f) else ViewConfiguration.get(context).scaledTouchSlop.toFloat()
+                postDelayed(hold, HOLD_MS)
+            }
             gestureViewToDocument.set(viewToDocument)
             gestureEraserSize = brushSize * gestureViewToDocument.mapRadius(1f)
             // The rail hides for the duration, handing the stroke the whole
@@ -2383,3 +2391,6 @@ class DrawingView(context: Context) : FrameLayout(context) {
     }
 
 }
+
+/** How long a pointer rests before the full-screen palette opens. */
+internal const val HOLD_MS = 600L

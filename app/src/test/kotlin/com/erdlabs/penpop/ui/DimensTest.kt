@@ -35,18 +35,14 @@ class DimensTest {
     }
 
     @Test
-    fun `the rail is wide enough for a tool button plus margins`() {
-        // Against RAIL_BUTTON, not TOOL_BUTTON: the rail is a single narrow
-        // column and sizes its own controls, so that its width can be spent on
-        // the canvas instead. TOOL_BUTTON still governs anything outside it.
-        assertThat(Dimens.RAIL_WIDTH.value)
-            .isAtLeast(Dimens.RAIL_BUTTON.value + Dimens.GAP.value)
-    }
-
-    @Test
-    fun `rail controls stay above the minimum touch target`() {
-        // The rail got narrow; its buttons must not follow it below the floor.
-        assertThat(Dimens.RAIL_BUTTON.value).isAtLeast(Dimens.MIN_TOUCH.value)
+    fun `the bars stay thin and their buttons fit`() {
+        // Thicker bars were rejected twice. 40 dp is drawn; Compose extends the
+        // touch target of a smaller control to 48 dp by itself.
+        assertThat(Dimens.RAIL_WIDTH.value).isAtMost(48f)
+        assertThat(Dimens.TOP_BAR.value).isAtMost(40f)
+        assertThat(Dimens.RAIL_BUTTON.value).isAtLeast(40f)
+        assertThat(Dimens.RAIL_WIDTH.value).isAtLeast(Dimens.RAIL_BUTTON.value)
+        assertThat(Dimens.TOP_BAR.value).isAtLeast(Dimens.TOP_BUTTON.value)
     }
 
     @Test
@@ -107,10 +103,4 @@ class DimensTest {
 
     /** Between nine controls (552 dp) and ten (614 dp). See the test's KDoc. */
     private val TRIPWIRE_DP = 560f
-
-    @Test
-    fun `top bar controls clear the material minimum`() {
-        // They were 44 dp — under the floor, on targets a six-year-old aims at.
-        assertThat(Dimens.TOP_BUTTON.value).isAtLeast(Dimens.MIN_TOUCH.value)
-    }
 }

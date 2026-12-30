@@ -10,6 +10,19 @@ file in this label, is in English.
 
 ## [Unreleased]
 
+### Added
+
+- **Full screen with a pen palette.** Only the paper is on the screen. Hold the pen still and colours, brushes, tools, size, back and forward open right there. Full screen pins the app, and only a held button leaves it. It replaces "Lock paper". (#13)
+
+### Changed
+
+- **Thinner bars.** The top bar is 40 dp instead of 52 dp and the tool rail 48 dp instead of 72 dp. Android's status and navigation bars stay hidden until you swipe them in. (#13)
+
+### Fixed
+
+- **PenPop no longer starts over when you come back to it.** Opening it from its icon could put a second start sequence and a second drawing screen over the open picture. A narrow split-screen window or a new font size no longer rebuilds the screen, and if Android ended the app in the background, tool, colour, size and full screen come back. Undo steps are lost in that last case. (#12)
+- **The paper lock could not be left on some tablets**, because Android's own window handle covered the only way out. (#13)
+
 ## [0.9.2] — 2026-12-28
 
 ### Fixed

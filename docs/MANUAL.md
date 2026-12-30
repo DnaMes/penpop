@@ -106,7 +106,7 @@ You can change the mode later: **Settings > For grown-ups > Pro mode: layers**, 
 - **Layers** — only in Pro mode.
 - The **light / dark** switch.
 - The **size slider** with the current size in dp.
-- **Lock paper** — hides the menus so only the paper is on screen.
+- **Full screen** — only the paper; colours and tools come to the pen ([see below](#full-screen)).
 - **…** at the far right — **Settings**.
 
 **Tool rail**, down the right-hand side: the brush, the eraser, the bucket fill,
@@ -392,13 +392,19 @@ Tap **…** at the far right of the top bar. The settings have two parts.
   the light or dark mode, which is stored with them. It asks first. There is no
   undo.
 
-### Lock paper
+### Full screen
 
-The padlock at the right of the top bar hides the menus, so the child sees only the
-paper. A small tab at the top centre, or a **swipe down from the top** of the screen,
-shows the menus for a moment. Tap the padlock in that bar to unlock the paper for good.
+The four corners at the right of the top bar leave only the paper on the screen. **Hold
+the pen still** for a moment and a palette opens right there: back and forward, size,
+brushes, eraser, fill, text, shapes and colours. Pick something, or tap beside the
+palette, and it closes. The small tab at the right edge and the Back gesture open it too.
+A finger can call the palette as long as no pen is in use.
 
-![The paper locked: only the drawing, with a padlock at the top](manual/18-lock-paper.png)
+Full screen also pins PenPop with Android's screen pinning, so a child does not end up in
+another app. Android asks you to confirm this. To leave, open the palette and **hold**
+the button **Hold to leave full screen** until it has filled up.
+
+![Full screen: only the paper, with the palette open at the pen](manual/18-full-screen.png)
 
 ---
 
@@ -434,8 +440,8 @@ a hand resting on the screen**. A finger can then draw, but a resting palm may t
 on the chip at the top. To stop the pinch zoom completely, switch off **Zoom with two
 fingers** in the grown-up settings.
 
-**The bars are hidden.** Swipe down from the top of the screen, or tap the padlock
-to unlock the paper.
+**The bars are hidden.** You are in full screen. Tap the small tab at the right edge and
+hold **Hold to leave full screen**.
 
 **A tool is missing.** Under **Settings > For grown-ups > Show tools**, switch it on.
 

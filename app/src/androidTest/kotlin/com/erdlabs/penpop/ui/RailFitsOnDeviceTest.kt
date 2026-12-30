@@ -60,7 +60,7 @@ class RailFitsOnDeviceTest {
         compose.setContent {
             PenPopTheme(darkTheme = false) {
                 // The scroll lets the rail keep the height under test even when the
-                // window is shorter (a 387 dp landscape window cannot show 724 dp);
+                // window is shorter (a 387 dp landscape window cannot show 760 dp);
                 // a test then scrolls the window to what it asserts on (#89).
                 Box(Modifier.fillMaxSize().verticalScroll(windowScroll)) {
                     Box(Modifier.height(heightDp.dp)) {
@@ -103,7 +103,7 @@ class RailFitsOnDeviceTest {
     fun every_tool_is_on_screen_on_a_tablet_sized_rail_as_well() {
         // The tablet keeps the one-column layout; this is the no-regression
         // half, so a fix for the small screen cannot quietly break the big one.
-        railInAHeightOf(724)
+        railInAHeightOf(760)
         everyTool.forEach { id ->
             compose.onNodeWithContentDescription(label(id), substring = true)
                 .assertIsDisplayed()
@@ -114,8 +114,9 @@ class RailFitsOnDeviceTest {
 
     @Test
     fun a_tablet_sized_rail_shows_twelve_quick_colours() {
+        // 760 dp: an 800 dp tablet less the 40 dp top bar.
         // #51: the roomy layout takes the longest quick palette it can fit.
-        railInAHeightOf(724)
+        railInAHeightOf(760)
         compose.onNodeWithContentDescription(swatch(R.string.colour_black)).assertIsDisplayed()
         // The 12th swatch sits below the fold of a window shorter than the rail.
         compose.runOnIdle { runBlocking { windowScroll.scrollTo(windowScroll.maxValue) } }

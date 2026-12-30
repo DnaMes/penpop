@@ -11,6 +11,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollTo
@@ -29,6 +30,7 @@ import com.erdlabs.penpop.ui.ColourPicker
 import com.erdlabs.penpop.ui.ExportDialog
 import com.erdlabs.penpop.ui.ExportNoticeBanner
 import com.erdlabs.penpop.ui.ModeSelectionDialog
+import com.erdlabs.penpop.ui.PenPalette
 import com.erdlabs.penpop.ui.PenPopTheme
 import com.erdlabs.penpop.ui.SettingsScreen
 import com.erdlabs.penpop.ui.ToolRail
@@ -202,6 +204,25 @@ abstract class ScreenshotScenarios(private val tag: String, private val scale: D
     fun topBarAndRailPro() {
         topBarAndRail(pro = true)
         shot("topbar-toolrail-pro")
+    }
+
+    @Test
+    fun penPalette() {
+        show {
+            Surface(color = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
+                PenPalette(
+                    at = Offset(600f, 500f), onOpen = {}, onClose = {},
+                    tool = ToolKind.BRUSH, colour = Palette.COLOURS.first(), brushType = BrushType.PEN,
+                    brushSizeDp = 6f, brushOpacity = 1f,
+                    snappingEnabled = true, pointSnappingEnabled = true, symmetryEnabled = false,
+                    hiddenTools = emptySet(),
+                    onUndo = {}, onRedo = {}, onSize = {}, onTool = {}, onBrushType = {}, onColour = {},
+                    onToggleSnapping = {}, onTogglePointSnapping = {}, onToggleSymmetry = {},
+                    onOpenColours = {}, onOpenBrushSettings = {}, onExit = {},
+                )
+            }
+        }
+        shot("pen-palette")
     }
 
     @Test

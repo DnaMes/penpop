@@ -110,7 +110,7 @@ Ebenen**, oder **Modus wechseln (Kind / Profi)**.
 - **Ebenen** — nur im Profi-Modus.
 - Der Schalter **hell / dunkel**.
 - Der **Größenschieber** mit der aktuellen Größe in dp.
-- **Blatt fixieren** — blendet die Leisten aus, sodass nur das Blatt zu sehen ist.
+- **Vollbild** — nur das Blatt; Farben und Werkzeuge kommen zum Stift ([siehe unten](#vollbild)).
 - **…** ganz rechts — **Einstellungen**.
 
 **Werkzeugleiste** rechts: Pinsel, Radierer, Farbeimer, Farbwerkzeuge, Text und Formen.
@@ -419,14 +419,19 @@ Tippe auf **…** ganz rechts in der oberen Leiste. Die Einstellungen haben zwei
   hellen oder dunklen Modus, der dort mitgespeichert ist. Die App fragt vorher. Es gibt kein
   Rückgängig.
 
-### Blatt fixieren
+### Vollbild
 
-Der Vorhängeschloss-Knopf rechts in der oberen Leiste blendet die Menüs aus, sodass das Kind
-nur das Blatt sieht. Eine kleine Lasche oben in der Mitte oder ein **Wischen nach unten vom
-oberen Rand** zeigt die Menüs für einen Moment. Tippe auf das Schloss in dieser Leiste, um das
-Blatt dauerhaft zu entsperren.
+Die vier Ecken rechts in der oberen Leiste lassen nur das Blatt auf dem Bildschirm. **Halte
+den Stift** einen Moment **still**, dann öffnet sich genau dort eine Palette: Zurück und Vor,
+Größe, Pinsel, Radierer, Farbeimer, Text, Formen und Farben. Wähle etwas aus oder tippe neben
+die Palette, dann schließt sie sich. Die kleine Lasche am rechten Rand und die Zurück-Geste
+öffnen sie ebenfalls. Mit dem Finger geht es auch, solange kein Stift benutzt wird.
 
-![Das Blatt fixiert: nur die Zeichnung, oben ein Schloss](manual/18-lock-paper.png)
+Im Vollbild wird PenPop außerdem mit der Bildschirmfixierung von Android festgehalten, damit
+das Kind nicht in einer anderen App landet. Android fragt dafür nach. Zum Verlassen öffnest du
+die Palette und **hältst** den Knopf **Halten, um das Vollbild zu verlassen**, bis er voll ist.
+
+![Vollbild: nur das Blatt, die Palette ist am Stift geöffnet](manual/18-full-screen.png)
 
 *Bildschirmfoto mit englischer Oberfläche.*
 
@@ -466,8 +471,8 @@ ignorieren** aus. Dann malt ein Finger, eine aufliegende Handfläche aber vielle
 zeigen**. Um das Zoomen mit zwei Fingern ganz abzuschalten, nimm **Zoomen mit zwei Fingern** in
 den Einstellungen für Erwachsene heraus.
 
-**Die Leisten sind verborgen.** Wische vom oberen Rand nach unten, oder tippe auf das
-Vorhängeschloss, um das Blatt zu entsperren.
+**Die Leisten sind verborgen.** Du bist im Vollbild. Tippe auf die kleine Lasche am rechten
+Rand und halte **Halten, um das Vollbild zu verlassen**.
 
 **Ein Werkzeug fehlt.** Schalte es unter **Einstellungen > Für Erwachsene > Werkzeuge zeigen**
 wieder ein.

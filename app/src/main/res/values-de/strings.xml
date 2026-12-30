@@ -20,8 +20,10 @@
     <string name="topbar_export">Bild sichern</string>
     <string name="topbar_reference">Vorlage</string>
     <string name="topbar_gallery">Bilder</string>
-    <string name="topbar_lock_paper">Blatt fixieren</string>
-    <string name="topbar_unlock_paper">Blatt entsperren</string>
+    <string name="topbar_full_screen">Vollbild</string>
+    <string name="palette_open">Farben und Werkzeuge öffnen</string>
+    <string name="palette_close">Farben und Werkzeuge schließen</string>
+    <string name="palette_exit">Halten, um das Vollbild zu verlassen</string>
     <string name="topbar_settings">Einstellungen</string>
     <!-- Long-press help: one plain sentence per control, shown under its name.
          Written for someone who does not know what the icon means. -->
@@ -33,9 +35,7 @@
     <string name="tip_export">Speichert das Bild in der Galerie des Tablets oder teilt es mit einer anderen App.</string>
     <string name="tip_reference">Legt eine Vorlage oder ein Foto hinter deine Zeichnung zum Abpausen. Sie kann nicht aus Versehen übermalt werden.</string>
     <string name="tip_gallery">Zeigt alle deine gespeicherten Bilder. Tippe eins an, um weiterzumalen.</string>
-    <string name="tip_lock_paper">Versteckt die Menüs zum ungestörten Malen. Wische von oben, um das Menü wieder anzuzeigen.</string>
-    <string name="tip_unlock_paper">Menüs dauerhaft wieder anzeigen.</string>
-    <string name="notice_canvas_locked">Blatt fixiert. Wische von oben, um das Menü anzuzeigen.</string>
+    <string name="tip_full_screen">Nur das Blatt. Halte den Stift still, dann kommen Farben und Werkzeuge; dort geht es auch wieder hinaus.</string>
     <string name="tip_settings">Einstellungen für Erwachsene: Stiftdruck, Zoom, Papierfarbe, welche Werkzeuge sichtbar sind.</string>
     <string name="tip_reset_zoom">Du hast hineingezoomt. Tippen zeigt wieder das ganze Bild.</string>
     <string name="tip_theme">Schaltet die ganze App zwischen hellem und dunklem Aussehen um.</string>

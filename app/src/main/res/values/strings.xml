@@ -30,8 +30,10 @@
     <string name="topbar_export">Save picture</string>
     <string name="topbar_reference">Template</string>
     <string name="topbar_gallery">Pictures</string>
-    <string name="topbar_lock_paper">Lock paper</string>
-    <string name="topbar_unlock_paper">Unlock paper</string>
+    <string name="topbar_full_screen">Full screen</string>
+    <string name="palette_open">Open colours and tools</string>
+    <string name="palette_close">Close colours and tools</string>
+    <string name="palette_exit">Hold to leave full screen</string>
     <string name="topbar_settings">Settings</string>
     <!-- Long-press help: one plain sentence per control, shown under its name.
          Written for someone who does not know what the icon means. -->
@@ -43,9 +45,7 @@
     <string name="tip_export">Saves the picture to the gallery of this tablet, or shares it with another app.</string>
     <string name="tip_reference">Puts a template or a photo behind your drawing so you can trace it. It cannot be painted over by accident.</string>
     <string name="tip_gallery">Shows all your saved pictures. Tap one to keep drawing on it.</string>
-    <string name="tip_lock_paper">Hides menus for distraction-free drawing. Swipe down from the top to show menus again.</string>
-    <string name="tip_unlock_paper">Shows menus permanently again.</string>
-    <string name="notice_canvas_locked">Paper locked. Swipe down from top to show menus.</string>
+    <string name="tip_full_screen">Only the paper. Hold the pen still for colours and tools; you leave from there, too.</string>
     <string name="tip_settings">Options for grown-ups: pen pressure, zoom, paper colour, which tools to show.</string>
     <string name="tip_reset_zoom">You have zoomed in. Tap to see the whole picture again.</string>
     <string name="tip_theme">Switches the whole app between a light and a dark look.</string>

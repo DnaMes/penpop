@@ -4,10 +4,12 @@ package com.erdlabs.penpop
 
 import android.content.pm.ActivityInfo
 import android.content.res.Configuration
+import android.content.res.Resources
 import android.os.Build
 import android.os.Bundle
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.setContent
 import androidx.compose.animation.AnimatedVisibility
@@ -17,10 +19,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -50,6 +48,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.geometry.Offset
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
 import com.erdlabs.penpop.ui.LayersDialog
@@ -114,7 +117,7 @@ import kotlinx.coroutines.launch
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.erdlabs.penpop.ui.ToolRail
 import com.erdlabs.penpop.ui.TopBar
-import com.erdlabs.penpop.ui.LockPullTab
+import com.erdlabs.penpop.ui.PenPalette
 import com.erdlabs.penpop.ui.ModeSelectionDialog
 import android.util.Log
 import java.io.File
@@ -155,6 +158,7 @@ class MainActivity : ComponentActivity() {
         prefs = AppPreferences(this)
         // A fresh start only: a rotation or a resume must never touch the pin.
         if (savedInstanceState == null) LockMode.onColdStart(this, prefs.lockMode)
+        hideSystemBars()
         setContent {
             var isDarkMode by remember { mutableStateOf(prefs.isDarkMode) }
             PenPopTheme(darkTheme = isDarkMode) {
@@ -177,6 +181,22 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    /**
+     * The status bar made the top bar twice as thick as it is. Asked again on
+     * focus because Android 10 drops the request when a dialog opens.
+     */
+    private fun hideSystemBars() {
+        WindowInsetsControllerCompat(window, window.decorView).apply {
+            systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            hide(WindowInsetsCompat.Type.systemBars())
+        }
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) hideSystemBars()
     }
 
     /**
@@ -236,15 +256,22 @@ private fun PaintScreen(
     var showFloodUndoPill by remember { mutableStateOf(false) }
     // Mirrored in state purely so the selected tool button can look selected;
     // the DrawingView remains the authority on which tool is active.
-    var selected by remember { mutableStateOf(ToolKind.BRUSH) }
+    // Saveable, like the rest of what the child has in hand: Android ends the app
+    // in the background when it needs the memory, and plain `remember` came back
+    // from that with a black pen (issue #12).
+    var selected by rememberSaveable { mutableStateOf(ToolKind.BRUSH) }
     // The eyedropper is a detour: it picks one colour and hands the child back
     // to what they were doing, so a colour picked mid-fill does not leave them
     // holding a tool they did not choose.
-    var toolBeforeEyedropper by remember { mutableStateOf(ToolKind.BRUSH) }
-    var colour by remember { mutableStateOf(Palette.DEFAULT) }
-    var brushType by remember { mutableStateOf(BrushType.PEN) }
-    var brushOpacity by remember { mutableFloatStateOf(1.0f) }
-    var brushSizeDp by remember { mutableFloatStateOf(BrushSize.DEFAULT_DP) }
+    var toolBeforeEyedropper by rememberSaveable { mutableStateOf(ToolKind.BRUSH) }
+    val resources = LocalContext.current.resources
+    // Only the value is saved: resource ids may change with an app update.
+    var colour by rememberSaveable(
+        stateSaver = Saver<Swatch, Int>(save = { it.argb }, restore = { swatchOf(it, resources) }),
+    ) { mutableStateOf(Palette.DEFAULT) }
+    var brushType by rememberSaveable { mutableStateOf(BrushType.PEN) }
+    var brushOpacity by rememberSaveable { mutableFloatStateOf(1.0f) }
+    var brushSizeDp by rememberSaveable { mutableFloatStateOf(BrushSize.DEFAULT_DP) }
     // Seeded from preferences, not from a literal: the settings screen writes
     // this and a hard-coded default here is what made that switch do nothing.
     var stabilizationLevel by remember { mutableFloatStateOf(prefs.stabilisation) }
@@ -254,15 +281,15 @@ private fun PaintScreen(
     // Constrains the next stroke to a straight line. A six-year-old cannot draw
     // a straight edge freehand, and a house without straight walls is the usual
     // reason a drawing gets abandoned.
-    var straightLine by remember { mutableStateOf(false) }
+    var straightLine by rememberSaveable { mutableStateOf(false) }
     // Magnetic snapping for vector shapes (angles 0/45/90° and aspect ratio 1:1).
     // Read from the preferences: it used to start "on" every launch whatever was chosen.
     var snappingEnabled by remember { mutableStateOf(prefs.snappingEnabled) }
     // Shapes catch on the ends and corners of what is drawn (#47).
     var pointSnappingEnabled by remember { mutableStateOf(prefs.pointSnappingEnabled) }
-    // Mirrored drawing (#32). Not stored: every launch starts unmirrored, so a
+    // Mirrored drawing (#32). Not a preference: every fresh launch starts unmirrored, so a
     // child is never surprised by a second line they did not draw.
-    var symmetryEnabled by remember { mutableStateOf(false) }
+    var symmetryEnabled by rememberSaveable { mutableStateOf(false) }
     var showSettings by remember { mutableStateOf(false) }
     // Re-read when settings close, so hiding a tool takes effect immediately
     // rather than at the next launch.
@@ -271,17 +298,9 @@ private fun PaintScreen(
     // whole screen at the moment it is being drawn on. See the Row below.
     var drawingInProgress by remember { mutableStateOf(false) }
 
-    // Canvas lock ("Blatt fixieren"): immersive distraction-free drawing mode.
-    var isCanvasLocked by remember { mutableStateOf(false) }
-    var isMenuTemporarilyRevealed by remember { mutableStateOf(false) }
-
-    // Auto-dismiss the revealed overlay after 6 seconds of idle inactivity.
-    LaunchedEffect(isMenuTemporarilyRevealed) {
-        if (isMenuTemporarilyRevealed) {
-            delay(6000L)
-            isMenuTemporarilyRevealed = false
-        }
-    }
+    // Full screen: only paper. The palette opens where the pen is held still.
+    var isFullScreen by rememberSaveable { mutableStateOf(false) }
+    var paletteAt by remember { mutableStateOf<Offset?>(null) }
 
     // On a wide screen the brush size slider lives in the top bar, where it
     // covers no paper. On a narrow one the bar has no room, so it floats.
@@ -291,7 +310,7 @@ private fun PaintScreen(
     // The word being typed, if any. It exists only here until it is committed,
     // which is why every path that could lose it goes through commitPendingText.
     var textEdit by remember { mutableStateOf<TextEdit?>(null) }
-    var lastTextSize by remember { mutableStateOf(TextSize.MEDIUM) }
+    var lastTextSize by rememberSaveable { mutableStateOf(TextSize.MEDIUM) }
     var zoomPercent by remember { mutableStateOf(100) }
     var zoomed by remember { mutableStateOf(false) }
     var showClearConfirmation by remember { mutableStateOf(false) }
@@ -299,7 +318,7 @@ private fun PaintScreen(
     var showReferenceDialog by remember { mutableStateOf(false) }
     var showLayers by remember { mutableStateOf(false) }
     var proMode by remember { mutableStateOf(prefs.proMode) }
-    var showModeDialog by remember { mutableStateOf(prefs.askModeOnStartup) }
+    var showModeDialog by rememberSaveable { mutableStateOf(prefs.askModeOnStartup) }
     var hasReferenceImage by remember { mutableStateOf(false) }
     var referenceOpacity by remember { mutableFloatStateOf(0.5f) }
     var isReferenceVisible by remember { mutableStateOf(true) }
@@ -511,24 +530,63 @@ private fun PaintScreen(
     }
     SideEffect { registerTextCommit(commitPendingText) }
 
-    val renderTopBar: @Composable (locked: Boolean, onToggleLock: () -> Unit, modifier: Modifier) -> Unit = { locked, onToggleLock, mod ->
+    // Shared by the bars and the full-screen palette, so the two cannot drift.
+    val undo: () -> Unit = { commitPendingText(); showFloodUndoPill = false; view?.undo() }
+    val redo: () -> Unit = { commitPendingEdits(); showFloodUndoPill = false; view?.redo() }
+    val pickSize: (Float) -> Unit = { sizeDp ->
+        brushSizeDp = sizeDp
+        view?.let { v -> v.brushSize = sizeDp * v.resources.displayMetrics.density }
+    }
+    val pickTool: (ToolKind) -> Unit = { k ->
+        if (k != ToolKind.TEXT) commitPendingText()
+        if (k == ToolKind.EYEDROPPER && selected != ToolKind.EYEDROPPER) {
+            toolBeforeEyedropper = selected
+        }
+        selected = k
+        view?.tool = k
+    }
+    val pickColour: (Swatch) -> Unit = { picked ->
+        colour = picked
+        view?.brushColor = picked.argb
+    }
+    val pickBrush: (BrushType) -> Unit = { type ->
+        brushType = type
+        view?.let { v ->
+            v.brushType = type
+            v.tool = ToolKind.BRUSH
+        }
+        selected = ToolKind.BRUSH
+    }
+    val toggleSnapping: (Boolean) -> Unit = { on ->
+        snappingEnabled = on
+        prefs.snappingEnabled = on
+        view?.snappingEnabled = on
+    }
+    val togglePointSnapping: (Boolean) -> Unit = { on ->
+        pointSnappingEnabled = on
+        prefs.pointSnappingEnabled = on
+        view?.pointSnappingEnabled = on
+    }
+    val toggleSymmetry: (Boolean) -> Unit = { on ->
+        symmetryEnabled = on
+        view?.symmetryEnabled = on
+    }
+
+    val renderTopBar: @Composable () -> Unit = {
         TopBar(
-            modifier = mod,
+            modifier = Modifier.zIndex(1f),
             extraControls = if (sizeInTopBar) {
                 {
                     SizePickerInline(
                         selectedDp = brushSizeDp,
                         colour = colour,
                         opacity = brushOpacity,
-                        onPick = { sizeDp ->
-                            brushSizeDp = sizeDp
-                            view?.let { v -> v.brushSize = sizeDp * v.resources.displayMetrics.density }
-                        },
+                        onPick = pickSize,
                     )
                 }
             } else null,
-            onUndo = { commitPendingText(); showFloodUndoPill = false; view?.undo() },
-            onRedo = { commitPendingEdits(); showFloodUndoPill = false; view?.redo() },
+            onUndo = undo,
+            onRedo = redo,
             onNew = {
                 commitPendingEdits()
                 if (view?.canChangeDocument() != false) {
@@ -565,8 +623,11 @@ private fun PaintScreen(
             onResetZoom = { view?.resetZoom() },
             isDarkMode = isDarkMode,
             onToggleDarkMode = onToggleDarkMode,
-            isCanvasLocked = locked,
-            onToggleCanvasLock = onToggleLock,
+            onEnterFullScreen = {
+                commitPendingEdits()
+                isFullScreen = true
+                activity?.let { LockMode.pin(it) }
+            },
         )
     }
 
@@ -579,42 +640,14 @@ private fun PaintScreen(
             pointSnappingEnabled = pointSnappingEnabled,
             symmetryEnabled = symmetryEnabled,
             hiddenTools = hiddenTools,
-            onTool = { k ->
-                if (k != ToolKind.TEXT) commitPendingText()
-                if (k == ToolKind.EYEDROPPER && selected != ToolKind.EYEDROPPER) {
-                    toolBeforeEyedropper = selected
-                }
-                selected = k
-                view?.tool = k
-            },
-            onToggleSnapping = { on ->
-                snappingEnabled = on
-                prefs.snappingEnabled = on
-                view?.snappingEnabled = on
-            },
-            onTogglePointSnapping = { on ->
-                pointSnappingEnabled = on
-                prefs.pointSnappingEnabled = on
-                view?.pointSnappingEnabled = on
-            },
-            onToggleSymmetry = { on ->
-                symmetryEnabled = on
-                view?.symmetryEnabled = on
-            },
-            onColour = { picked ->
-                colour = picked
-                view?.brushColor = picked.argb
-            },
+            onTool = pickTool,
+            onToggleSnapping = toggleSnapping,
+            onTogglePointSnapping = togglePointSnapping,
+            onToggleSymmetry = toggleSymmetry,
+            onColour = pickColour,
             onOpenColours = { showColours = true },
             onOpenBrushSettings = { showBrushSettings = true },
-            onBrushType = { type ->
-                brushType = type
-                view?.let { v ->
-                    v.brushType = type
-                    v.tool = ToolKind.BRUSH
-                }
-                selected = ToolKind.BRUSH
-            },
+            onBrushType = pickBrush,
         )
     }
 
@@ -644,20 +677,12 @@ private fun PaintScreen(
         // probe/TopBarProbeActivity, which reproduces the disappearance with a
         // bare AndroidView and shows it fixed by this line.
         AnimatedVisibility(
-            visible = !isCanvasLocked,
+            visible = !isFullScreen,
             enter = expandVertically() + fadeIn(),
             exit = shrinkVertically() + fadeOut(),
             modifier = Modifier.zIndex(1f),
         ) {
-            renderTopBar(
-                false,
-                {
-                    commitPendingEdits()
-                    isCanvasLocked = true
-                    isMenuTemporarilyRevealed = false
-                },
-                Modifier.zIndex(1f),
-            )
+            renderTopBar()
         }
 
         // The canvas takes the width the rail gives up.
@@ -730,17 +755,14 @@ private fun PaintScreen(
                         it.newDrawingPaper = prefs.paperColour.argb
                         it.newDrawingPattern = prefs.paperPattern
                         it.isDarkMode = isDarkMode
-                        it.isCanvasLocked = isCanvasLocked
-                        it.onSwipeFromTop = { isMenuTemporarilyRevealed = true }
+                        it.isFullScreen = isFullScreen
+                        it.onHold = { x, y -> paletteAt = Offset(x, y) }
                         // Canvas size is set by DrawingView once it knows its own
                         // size, so the document fills the screen exactly. Do not
                         // assign a fixed-size Drawing here: that was the 1600x2560
                         // portrait bug fixed in 0371cae.
                         it.onFillNeedsConfirmation = { r -> pendingFill = r }
-                        it.onLargeFillApplied = {
-                            isMenuTemporarilyRevealed = true
-                            showFloodUndoPill = true
-                        }
+                        it.onLargeFillApplied = { showFloodUndoPill = true }
                         it.onTextTap = { x, y ->
                             val editing = textEdit
                             val inside = editing != null && run {
@@ -767,13 +789,7 @@ private fun PaintScreen(
                         it.onColourSampled = { argb ->
                             // A picked colour that is already on the palette keeps
                             // its swatch, so the rail shows it selected.
-                            val picked = Palette.COLOURS.firstOrNull { sw -> sw.argb == argb }
-                                ?: Swatch(
-                                    nameRes = R.string.picker_mixed_colour,
-                                    argb = argb,
-                                    computedName = ColourNamer.name(argb, it.resources),
-                                )
-                            colour = picked
+                            colour = swatchOf(argb, it.resources)
                             it.brushColor = argb
                             selected = toolBeforeEyedropper
                             it.tool = toolBeforeEyedropper
@@ -786,10 +802,7 @@ private fun PaintScreen(
                         it.onFillInFlightChanged = { active -> fillRunning = active }
                         it.onDrawingGestureChanged = { active ->
                             drawingInProgress = active
-                            if (active) {
-                                isMenuTemporarilyRevealed = false
-                                showFloodUndoPill = false
-                            }
+                            if (active) showFloodUndoPill = false
                         }
                         it.onViewportChanged = { percent, transformed ->
                             zoomPercent = percent
@@ -801,7 +814,7 @@ private fun PaintScreen(
                 },
                 update = {
                     it.isDarkMode = isDarkMode
-                    it.isCanvasLocked = isCanvasLocked
+                    it.isFullScreen = isFullScreen
                     // Re-read every recomposition: the settings dialog writes
                     // straight to prefs, and closing it recomposes this tree.
                     // Note the guard in DrawingView blocks gesture *starts*
@@ -877,7 +890,7 @@ private fun PaintScreen(
             // for the paper to grow into it. A fade would hide the controls and
             // hand back no paper at all.
             AnimatedVisibility(
-                visible = !isCanvasLocked && !(drawingInProgress && prefs.hideMenusWhileDrawing),
+                visible = !isFullScreen && !(drawingInProgress && prefs.hideMenusWhileDrawing),
                 enter = expandHorizontally(expandFrom = Alignment.Start) + fadeIn(),
                 exit = shrinkHorizontally(shrinkTowards = Alignment.Start) + fadeOut(),
             ) {
@@ -886,44 +899,42 @@ private fun PaintScreen(
         }
     }
 
-    if (isCanvasLocked && !isMenuTemporarilyRevealed) {
-        LockPullTab(
-            onClick = { isMenuTemporarilyRevealed = true },
-            modifier = Modifier
-                .align(Alignment.TopCenter)
-                .zIndex(5f),
-        )
-    }
-
-    AnimatedVisibility(
-        visible = isCanvasLocked && isMenuTemporarilyRevealed,
-        enter = slideInVertically(initialOffsetY = { -it }) + fadeIn(),
-        exit = slideOutVertically(targetOffsetY = { -it }) + fadeOut(),
-        modifier = Modifier
-            .fillMaxWidth()
-            .align(Alignment.TopCenter)
-            .zIndex(10f),
-    ) {
-        renderTopBar(
-            true,
-            {
-                isCanvasLocked = false
-                isMenuTemporarilyRevealed = false
+    if (isFullScreen) {
+        // Back must not leave the picture; it is the second way to the palette.
+        BackHandler { paletteAt = if (paletteAt == null) Offset.Zero else null }
+        val closePalette = { paletteAt = null }
+        PenPalette(
+            at = paletteAt,
+            onOpen = { paletteAt = it },
+            onClose = closePalette,
+            tool = selected,
+            colour = colour,
+            brushType = brushType,
+            brushSizeDp = brushSizeDp,
+            brushOpacity = brushOpacity,
+            snappingEnabled = snappingEnabled,
+            pointSnappingEnabled = pointSnappingEnabled,
+            symmetryEnabled = symmetryEnabled,
+            hiddenTools = hiddenTools,
+            onUndo = undo,
+            onRedo = redo,
+            onSize = pickSize,
+            onTool = { pickTool(it); closePalette() },
+            onBrushType = { pickBrush(it); closePalette() },
+            onColour = { pickColour(it); closePalette() },
+            onToggleSnapping = toggleSnapping,
+            onTogglePointSnapping = togglePointSnapping,
+            onToggleSymmetry = toggleSymmetry,
+            onOpenColours = { closePalette(); showColours = true },
+            onOpenBrushSettings = { closePalette(); showBrushSettings = true },
+            onExit = {
+                closePalette()
+                isFullScreen = false
+                // The setting wants the pin for good; full screen only borrowed it.
+                if (!prefs.lockMode) activity?.let { LockMode.unpin(it) }
             },
-            Modifier.zIndex(10f),
+            modifier = Modifier.zIndex(1f),
         )
-    }
-
-    AnimatedVisibility(
-        visible = isCanvasLocked && isMenuTemporarilyRevealed,
-        enter = slideInHorizontally(initialOffsetX = { it }) + fadeIn(),
-        exit = slideOutHorizontally(targetOffsetX = { it }) + fadeOut(),
-        modifier = Modifier
-            .align(Alignment.TopEnd)
-            .padding(top = Dimens.TOP_BAR)
-            .zIndex(10f),
-    ) {
-        renderToolRail()
     }
 
     if (showColours) {
@@ -1042,7 +1053,6 @@ private fun PaintScreen(
                 TextButton(onClick = {
                     view?.confirmFill(fill)
                     pendingFill = null
-                    isMenuTemporarilyRevealed = true
                     showFloodUndoPill = true
                 }) { Text(stringResource(R.string.fill_confirm_yes)) }
             },
@@ -1240,13 +1250,8 @@ private fun PaintScreen(
         selectedDp = brushSizeDp,
         colour = colour,
         opacity = brushOpacity,
-        visible = !sizeInTopBar && !(drawingInProgress && prefs.hideMenusWhileDrawing) && !showGallery && !isCanvasLocked,
-        onPick = { sizeDp ->
-            brushSizeDp = sizeDp
-            view?.let { v ->
-                v.brushSize = sizeDp * v.resources.displayMetrics.density
-            }
-        },
+        visible = !sizeInTopBar && !(drawingInProgress && prefs.hideMenusWhileDrawing) && !showGallery && !isFullScreen,
+        onPick = pickSize,
         modifier = Modifier
             .align(Alignment.BottomStart)
             .padding(start = 16.dp, bottom = 16.dp)
@@ -1258,6 +1263,11 @@ private fun PaintScreen(
     )
     }
 }
+
+/** The palette's own swatch for [argb], or one named after the colour. */
+private fun swatchOf(argb: Int, resources: Resources): Swatch =
+    Palette.COLOURS.firstOrNull { it.argb == argb }
+        ?: Swatch(R.string.picker_mixed_colour, argb, ColourNamer.name(argb, resources))
 
 /** Screen width from which the size slider moves into the top bar. */
 private const val SIZE_IN_TOP_BAR_MIN_WIDTH_DP = 900

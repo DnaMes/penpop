@@ -9,24 +9,24 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.printToString
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.erdlabs.penpop.MainActivity
 import com.erdlabs.penpop.R
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * Verifies canvas lock ("Blatt fixieren") in the live Activity:
- * - TopBar shows the lock button when unlocked; tapping it locks the paper.
- * - When locked, the persistent menus hide, and the pull tab appears at the top.
- * - Tapping the pull tab temporarily reveals the menu overlay with the unlock button.
- * - Tapping the unlock button restores the normal unlocked state.
+ * Full screen in the live Activity: the bars go, the palette opens from the tab
+ * and from Back, a tap on the exit does not leave, holding it does.
  */
 @RunWith(AndroidJUnit4::class)
-class CanvasLockOnDeviceTest {
+class FullScreenOnDeviceTest {
 
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
 
@@ -36,7 +36,7 @@ class CanvasLockOnDeviceTest {
 
     /**
      * The start screen asks "Who is drawing today?" and its window covers the top
-     * bar and the pull tab. Whether it is open depends on the preferences the
+     * bar and the tab. Whether it is open depends on the preferences the
      * tests before this one left behind, so close it by choosing the kids
      * workspace; the CI log of the failing runs shows a second window of
      * exactly that size.
@@ -51,9 +51,8 @@ class CanvasLockOnDeviceTest {
 
     /**
      * Waits until the node is on screen, then asserts it. On the slow CI emulator
-     * the pull tab exists in the tree but is not yet displayed right after the
-     * lock (the CI log of two runs: "Unlock paper is not displayed" at the first
-     * check), while a fast local emulator never shows that.
+     * a control can exist in the tree before it is displayed, while a fast local
+     * emulator never shows that.
      */
     private fun androidx.compose.ui.test.SemanticsNodeInteraction.awaitDisplayed() {
         try {
@@ -65,12 +64,12 @@ class CanvasLockOnDeviceTest {
     }
 
     @Test
-    fun toggling_lock_hides_top_bar_shows_pull_tab_and_unlocks_via_overlay() {
+    fun full_screen_hides_the_bars_and_only_a_held_button_leaves_it() {
         // This test fails now and then on the slow CI emulator and never on a
         // fast local emulator. When it does, the log has to say what was on screen, so the
         // semantics tree is attached to the failure.
         try {
-            runLockToggle()
+            runFullScreen()
         } catch (e: Throwable) {
             // More than one root (the activity and a dialog) makes onRoot() fail, so
             // every root is printed on its own.
@@ -84,33 +83,39 @@ class CanvasLockOnDeviceTest {
         }
     }
 
-    private fun runLockToggle() {
+    private fun runFullScreen() {
         compose.waitForIdle()
         dismissWorkspacePicker()
 
-        // 1. Initially unlocked: lock button is displayed in the top bar.
-        val lockButton = compose.onNodeWithContentDescription(label(R.string.topbar_lock_paper))
-        lockButton.assertIsDisplayed()
-
-        // 2. Lock the canvas
-        lockButton.performClick()
+        val enter = compose.onNodeWithContentDescription(label(R.string.topbar_full_screen))
+        enter.assertIsDisplayed()
+        enter.performClick()
         compose.waitForIdle()
+        enter.assertDoesNotExist()
 
-        // 3. Persistent TopBar is hidden; pull tab is displayed.
-        val pullTab = compose.onNodeWithContentDescription(label(R.string.topbar_unlock_paper))
-        pullTab.awaitDisplayed()
+        val tab = compose.onNodeWithContentDescription(label(R.string.palette_open))
+        val exit = compose.onNodeWithText(label(R.string.palette_exit))
+        // The top edge belongs to the system: Android tablets draw their window
+        // handle there and take the touches (issue #13).
+        tab.awaitDisplayed()
+        val root = compose.onAllNodes(isRoot())[0].fetchSemanticsNode().boundsInRoot
+        assertTrue(tab.fetchSemanticsNode().boundsInRoot.top > root.height / 4)
 
-        // 4. Click pull tab to temporarily reveal the overlay menu
-        pullTab.performClick()
+        tab.performClick()
+        exit.awaitDisplayed()
+        compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
         compose.waitForIdle()
+        exit.assertDoesNotExist()
+        compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        exit.awaitDisplayed()
 
-        // 5. In overlay, unlock button is displayed. Click it to unlock.
-        val unlockButton = compose.onNodeWithContentDescription(label(R.string.topbar_unlock_paper))
-        unlockButton.awaitDisplayed()
-        unlockButton.performClick()
+        exit.performTouchInput { down(center); advanceEventTime(200); up() }
         compose.waitForIdle()
+        exit.assertIsDisplayed()
 
-        // 6. Unlocked again: lock button is back in the persistent TopBar.
-        compose.onNodeWithContentDescription(label(R.string.topbar_lock_paper)).assertIsDisplayed()
+        exit.performTouchInput { down(center) }
+        compose.mainClock.advanceTimeBy(1_500)
+        compose.waitForIdle()
+        enter.awaitDisplayed()
     }
 }

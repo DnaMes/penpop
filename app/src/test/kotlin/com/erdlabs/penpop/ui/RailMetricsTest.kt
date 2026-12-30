@@ -11,12 +11,12 @@ import org.junit.Test
  * to. These numbers are what decides between one column and two, so they are
  * worth pinning down away from a device.
  *
- * Values mirror Dimens: RAIL_BUTTON 48, RAIL_SWATCH 27, GAP 12.
+ * Values mirror Dimens: RAIL_BUTTON 40, RAIL_SWATCH 26, GAP 12.
  */
 class RailMetricsTest {
 
-    private val button = 48f
-    private val swatch = 27f
+    private val button = 40f
+    private val swatch = 26f
     private val gap = 12f
 
     private fun height(tools: Int, toolColumns: Int, colourColumns: Int) =
@@ -34,13 +34,13 @@ class RailMetricsTest {
     fun `one column with every tool shown does not fit a 411 dp screen`() {
         // The emulator instances report 683 x 411 dp, and this is the case the
         // defect was reported against: eight buttons stacked one per row.
-        assertThat(height(tools = 8, toolColumns = 1, colourColumns = 2))
+        assertThat(height(tools = 8, toolColumns = 1, colourColumns = 1))
             .isGreaterThan(411f)
     }
 
     @Test
     fun `two columns with every tool shown fits a 411 dp screen`() {
-        assertThat(height(tools = 8, toolColumns = 2, colourColumns = 3))
+        assertThat(height(tools = 8, toolColumns = 2, colourColumns = 2))
             .isLessThan(411f)
     }
 
@@ -50,14 +50,14 @@ class RailMetricsTest {
         // short edge is 1600 px = 800 dp. One column is the deliberate choice
         // there — two columns were measured as "far too wide" and rejected
         // (see Dimens.RAIL_WIDTH), and this test keeps that decision intact.
-        assertThat(height(tools = 8, toolColumns = 1, colourColumns = 2))
+        assertThat(height(tools = 8, toolColumns = 1, colourColumns = 1))
             .isLessThan(800f)
     }
 
     @Test
     fun `hiding the shapes tools shortens the rail`() {
-        val all = height(tools = 8, toolColumns = 1, colourColumns = 2)
-        val hidden = height(tools = 6, toolColumns = 1, colourColumns = 2)
+        val all = height(tools = 8, toolColumns = 1, colourColumns = 1)
+        val hidden = height(tools = 6, toolColumns = 1, colourColumns = 1)
         assertThat(hidden).isLessThan(all)
     }
 
@@ -71,8 +71,8 @@ class RailMetricsTest {
     @Test
     fun `an odd tool count still leaves the last button a full row`() {
         // Seven tools in two columns is four rows, not three and a half.
-        val seven = height(tools = 7, toolColumns = 2, colourColumns = 3)
-        val eight = height(tools = 8, toolColumns = 2, colourColumns = 3)
+        val seven = height(tools = 7, toolColumns = 2, colourColumns = 2)
+        val eight = height(tools = 8, toolColumns = 2, colourColumns = 2)
         assertThat(seven).isEqualTo(eight)
     }
 
@@ -87,21 +87,12 @@ class RailMetricsTest {
     }
 
     @Test
-    fun `two columns alone are still too tall for the rail under the top bar`() {
-        // The rail gets what is left under the 52 dp top bar, not the screen
-        // height: 411 - 52 = 359 dp on an emulator. Two columns came 7 dp
-        // short, which is why there is a third tier.
-        assertThat(height(tools = 8, toolColumns = 2, colourColumns = 3))
-            .isGreaterThan(359f)
-    }
-
-    @Test
     fun `folding the more-colours button into the palette fits the rail`() {
         val folded = RailMetrics.requiredHeightDp(
             toolCount = 8,
             toolColumns = 2,
             colourCount = 6,
-            colourColumns = 3,
+            colourColumns = 2,
             buttonDp = button,
             swatchDp = swatch,
             gapDp = gap,
@@ -112,19 +103,19 @@ class RailMetricsTest {
 
     @Test
     fun `folding the button saves the height of a button minus a swatch row`() {
-        val separate = height(tools = 8, toolColumns = 2, colourColumns = 3)
+        val separate = height(tools = 8, toolColumns = 2, colourColumns = 2)
         val folded = RailMetrics.requiredHeightDp(
             toolCount = 8,
             toolColumns = 2,
             colourCount = 6,
-            colourColumns = 3,
+            colourColumns = 2,
             buttonDp = button,
             swatchDp = swatch,
             gapDp = gap,
             moreColoursAsSwatch = true,
         )
-        // Seven cells in three columns is three swatch rows; the separate
-        // button was a 48 dp row plus its gap on top of two swatch rows.
+        // Seven cells in two columns is four swatch rows; the separate button
+        // was a 40 dp row plus its gap on top of three swatch rows.
         assertThat(separate - folded).isWithin(0.01f).of(button + gap / 2f - swatch - gap / 2f)
     }
 
@@ -144,7 +135,7 @@ class RailMetricsTest {
         swatchDp = swatch,
         gapDp = gap,
         minCanvasDp = minCanvasDp,
-        oneColumnWidthDp = 72f,
+        oneColumnWidthDp = 48f,
     )
 
     /** The width the paper is left with once the rail has taken its share. */
@@ -152,7 +143,7 @@ class RailMetricsTest {
         val railWidth = if (plan.toolColumns > 1) {
             RailMetrics.requiredWidthDp(plan.toolColumns, button, gap)
         } else {
-            72f
+            48f
         }
         return windowWidthDp - railWidth
     }
@@ -166,8 +157,7 @@ class RailMetricsTest {
 
     @Test
     fun `a short window uses two columns when the width can pay for it`() {
-        // 350 dp of rail: one column needs 615 dp, two columns with the palette
-        // folded in need 345 dp.
+        // 350 dp of rail: one column needs far more than two.
         val plan = plan(windowWidthDp = 800f, railHeightDp = 350f)
         assertThat(plan.toolColumns).isEqualTo(2)
     }

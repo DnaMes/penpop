@@ -13,12 +13,17 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -69,8 +74,7 @@ fun TopBar(
     onToggleDarkMode: () -> Unit = {},
     /** Optional extra control after the theme switch, e.g. the brush size slider. */
     extraControls: (@Composable () -> Unit)? = null,
-    isCanvasLocked: Boolean = false,
-    onToggleCanvasLock: () -> Unit = {},
+    onEnterFullScreen: () -> Unit = {},
 ) {
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainer,
@@ -79,7 +83,7 @@ fun TopBar(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .statusBarsPadding(),
+                .windowInsetsPadding(WindowInsets.statusBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Top)),
         ) {
             // The row once carried twelve 44 dp buttons and came to 680 dp
             // against the 683 dp a landscape tablet at 420 dpi offers — 3.4 dp
@@ -91,7 +95,7 @@ fun TopBar(
             // portrait tablet and a split-screen window have to fit as well,
             // and there the controls are wider than the window. The scroll is
             // back, but scoped: the *control group* scrolls, while the wordmark
-            // and the two controls at the far end (lock, settings) stay where
+            // and the two controls at the far end (full screen, settings) stay where
             // they are. A scroll over the whole bar would take the settings
             // button off the screen with it.
             //
@@ -202,13 +206,7 @@ fun TopBar(
                 }
                 }
 
-                TopButton(
-                    label = stringResource(if (isCanvasLocked) R.string.topbar_unlock_paper else R.string.topbar_lock_paper),
-                    description = stringResource(if (isCanvasLocked) R.string.tip_unlock_paper else R.string.tip_lock_paper),
-                    icon = if (isCanvasLocked) R.drawable.ic_lock else R.drawable.ic_lock_open,
-                    chip = if (isCanvasLocked) ChipColour.AMBER else ChipColour.NONE,
-                    onClick = onToggleCanvasLock,
-                )
+                TopButton(stringResource(R.string.topbar_full_screen), stringResource(R.string.tip_full_screen), R.drawable.ic_full_screen, ChipColour.NONE, onEnterFullScreen)
 
                 TopButton(stringResource(R.string.topbar_settings), stringResource(R.string.tip_settings), R.drawable.ic_more, ChipColour.NONE, onOpenSettings)
                 }
@@ -274,37 +272,4 @@ private fun TopDivider() {
             .size(width = 1.dp, height = 24.dp)
             .background(MaterialTheme.colorScheme.outlineVariant),
     )
-}
-
-/**
- * Discreet pull tab shown at top center when the canvas is locked.
- * Tapping it or dragging down reveals the menus.
- */
-@Composable
-fun LockPullTab(
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val lockLabel = stringResource(R.string.topbar_unlock_paper)
-    Surface(
-        onClick = onClick,
-        shape = RoundedCornerShape(bottomStart = Dimens.CORNER, bottomEnd = Dimens.CORNER),
-        color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.92f),
-        shadowElevation = 4.dp,
-        modifier = modifier
-            .size(width = 64.dp, height = 36.dp)
-            .semantics { contentDescription = lockLabel },
-    ) {
-        Box(
-            modifier = Modifier.fillMaxSize(),
-            contentAlignment = Alignment.Center,
-        ) {
-            Image(
-                painter = painterResource(R.drawable.ic_lock),
-                contentDescription = null,
-                modifier = Modifier.size(Dimens.TOP_ICON),
-                colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.primary),
-            )
-        }
-    }
 }

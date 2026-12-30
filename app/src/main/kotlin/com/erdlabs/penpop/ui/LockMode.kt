@@ -21,6 +21,9 @@ import android.util.Log
  * the pin is brought in line with the preference is a **cold start** (see
  * [onColdStart]), which a child cannot cause from inside the app and which is
  * what un-strands an app that crashed while pinned.
+ *
+ * Full screen is the exception: it pins on entry and calls [unpin] on exit, and
+ * its exit is a button that has to be held.
  */
 object LockMode {
 
@@ -53,10 +56,16 @@ object LockMode {
     fun onColdStart(activity: Activity, wanted: Boolean) {
         when (decide(wanted, mode(activity))) {
             Action.PIN -> start(activity)
-            Action.UNPIN -> runCatching { activity.stopLockTask() }
-                .onFailure { Log.w(TAG, "Could not unpin", it) }
+            Action.UNPIN -> unpin(activity)
             Action.NONE -> Unit
         }
+    }
+
+    /** Releases our own pin; a device owner's kiosk lock stays. */
+    fun unpin(activity: Activity) {
+        if (decide(wanted = false, mode = mode(activity)) != Action.UNPIN) return
+        runCatching { activity.stopLockTask() }
+            .onFailure { Log.w(TAG, "Could not unpin", it) }
     }
 
     // startLockTask throws while the activity is not in a state to be pinned

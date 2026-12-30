@@ -303,61 +303,48 @@ class DrawingViewGestureOnDeviceTest {
         assertThat(entry.points[1]).isEqualTo(30f)
     }
 
-    @Test
-    fun downwardSwipeFromTopEdgeWhenLockedTriggersCallbackWithoutDryingStroke() {
-        var swipeTriggered = false
+    /** Holds at (100, 100), nudged by [moveBy] px, for longer than the palette needs. */
+    private fun hold(fullScreen: Boolean, moveBy: Float = 0f): Pair<Boolean, Int> {
+        var held = false
         onMain {
             view.drawing = Drawing.createKidMode(view.width, view.height)
             view.tool = ToolKind.BRUSH
             view.brushColor = RED
-            view.isCanvasLocked = true
-            view.onSwipeFromTop = { swipeTriggered = true }
-
-            // Down near top edge (y = 10px <= 32dp)
-            dispatch(event(MotionEvent.ACTION_DOWN, Pointer(1, 100f, 10f)))
-            // Drag downwards significantly (y goes from 10px to 80px)
-            dispatch(event(MotionEvent.ACTION_MOVE, Pointer(1, 100f, 80f)))
-            // Lift
-            dispatch(event(MotionEvent.ACTION_UP, Pointer(1, 100f, 80f)))
+            view.isFullScreen = fullScreen
+            view.onHold = { _, _ -> held = true }
+            dispatch(event(MotionEvent.ACTION_DOWN, Pointer(1, 100f, 100f)))
+            dispatch(event(MotionEvent.ACTION_MOVE, Pointer(1, 100f + moveBy, 100f)))
         }
-        SystemClock.sleep(200)
+        SystemClock.sleep(HOLD_MS + 200)
+        onMain { dispatch(event(MotionEvent.ACTION_UP, Pointer(1, 100f + moveBy, 100f))) }
+        SystemClock.sleep(400)
         instrumentation.waitForIdleSync()
-
-        assertThat(swipeTriggered).isTrue()
-
-        // Verify that NO stroke was dried into the LINE layer
         var ink = 0
         onMain {
             val drawing = view.drawing
             ink = drawing.readPixels(drawing.layerOf(LayerRole.LINE)).count { it != 0 }
+            view.isFullScreen = false
+            view.onHold = null
         }
-        assertThat(ink).isEqualTo(0)
+        return held to ink
     }
 
     @Test
-    fun downwardStrokeWhenUnlockedDrawsNormally() {
-        var swipeTriggered = false
-        onMain {
-            view.drawing = Drawing.createKidMode(view.width, view.height)
-            view.tool = ToolKind.BRUSH
-            view.brushColor = RED
-            view.isCanvasLocked = false
-            view.onSwipeFromTop = { swipeTriggered = true }
+    fun holdingStillInFullScreenCallsThePaletteAndLeavesNoMark() {
+        assertThat(hold(fullScreen = true)).isEqualTo(true to 0)
+    }
 
-            dispatch(event(MotionEvent.ACTION_DOWN, Pointer(1, 100f, 10f)))
-            dispatch(event(MotionEvent.ACTION_MOVE, Pointer(1, 100f, 80f)))
-            dispatch(event(MotionEvent.ACTION_UP, Pointer(1, 100f, 80f)))
-        }
-        SystemClock.sleep(400)
-        instrumentation.waitForIdleSync()
+    @Test
+    fun aStrokeInFullScreenIsDrawnAndDoesNotCallThePalette() {
+        val (held, ink) = hold(fullScreen = true, moveBy = 80f)
+        assertThat(held).isFalse()
+        assertThat(ink).isGreaterThan(0)
+    }
 
-        assertThat(swipeTriggered).isFalse()
-
-        var ink = 0
-        onMain {
-            val drawing = view.drawing
-            ink = drawing.readPixels(drawing.layerOf(LayerRole.LINE)).count { it != 0 }
-        }
+    @Test
+    fun holdingStillOutsideFullScreenStillDrawsADot() {
+        val (held, ink) = hold(fullScreen = false)
+        assertThat(held).isFalse()
         assertThat(ink).isGreaterThan(0)
     }
 

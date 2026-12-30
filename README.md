@@ -77,8 +77,9 @@ tool, saving and the grown-up settings:
 - Autosave with a multi-drawing gallery. Export and share as PNG or SVG; in SVG
   the lines of a drawing made with the stroke record are vector paths.
 - A start question for the workspace, Kids or Pro ("Who is drawing today?"). A
-  "Lock paper" button hides the menus, and a system screen-pinning option in the
-  grown-up settings keeps the child in the app.
+  full-screen mode shows only the paper, with a palette that opens where the pen is
+  held still, and a system screen-pinning option in the grown-up settings keeps the
+  child in the app.
 - Light and dark theme, a settings screen, and an About dialog with the version.
 - German and English interface.
 

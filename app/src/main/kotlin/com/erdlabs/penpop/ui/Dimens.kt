@@ -34,14 +34,13 @@ object Dimens {
     val TOOL_BUTTON = 56.dp
 
     /**
-     * Tool button inside the narrow rail.
+     * Tool button inside the rail, and the button of the top bar.
      *
-     * Below [TOOL_BUTTON] because the rail is now a single column: at 56 dp it
-     * would force the rail wider than the canvas can spare. Still above
-     * [MIN_TOUCH], and the tools are the controls a child hits most often, so
-     * they keep a comfortable target while the rail itself gets out of the way.
+     * Drawn at 40 dp because both bars were still too thick at 48 dp. The touch
+     * target stays at [MIN_TOUCH]: Compose extends a smaller control to 48 dp
+     * wherever no neighbour is hit directly.
      */
-    val RAIL_BUTTON = MIN_TOUCH
+    val RAIL_BUTTON = 40.dp
 
     /**
      * Icon inside a tool button.
@@ -55,10 +54,10 @@ object Dimens {
     val TOOL_ICON = 22.dp
 
     /** Height of the top bar — the strip the title already occupied. */
-    val TOP_BAR = 52.dp
+    val TOP_BAR = 40.dp
 
-    /** Tappable size in the top bar. Matches [TOOL_BUTTON]; was 44 dp, under the floor. */
-    val TOP_BUTTON = MIN_TOUCH
+    /** Button in the top bar; see [RAIL_BUTTON] for the size. */
+    val TOP_BUTTON = RAIL_BUTTON
 
     /** Icon inside a top-bar button. */
     val TOP_ICON = 24.dp
@@ -81,24 +80,15 @@ object Dimens {
      * than the circle itself. Anything genuinely destructive stays at
      * [TOOL_BUTTON].
      */
-    val RAIL_SWATCH = 27.dp
+    val RAIL_SWATCH = 26.dp
 
     /**
-     * The rail's width — three [RAIL_SWATCH] columns plus their gaps and the
-     * padding on each side.
+     * The rail's width: one [RAIL_BUTTON] column with 4 dp on each side.
      *
-     * One column wide. 148 dp while the rail carried undo, redo, new, clear,
-     * save, gallery, share and about; 116 dp once those moved to [TOP_BAR];
-     * 74 dp with one column of ten tools, which did not fit the screen height
-     * and had to be scrolled; two columns (114 dp) fitted but were far too wide.
-     * Back to one column, 72 dp, with the three shapes and the snapping magnet
-     * folded into a single "Shapes" button, so six tools and the colours fit.
-     *
-     * The point is the canvas: a drawing app should spend its screen on paper,
-     * and on a 2560 px-wide tablet this hands roughly 500 px back compared to
-     * where the rail started.
+     * It has shrunk from 148 dp over 116, 74 and 72. The point is the canvas: a
+     * drawing app should spend its screen on paper.
      */
-    val RAIL_WIDTH = 72.dp
+    val RAIL_WIDTH = 48.dp
 
     /** Gap between controls, so a near-miss hits nothing rather than the wrong thing. */
     val GAP = 12.dp
