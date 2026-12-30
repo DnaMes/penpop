@@ -79,6 +79,29 @@ refuses a `v*` tag while any box in this file is unticked.
 - The GitHub release carries the signed APK, its SHA-256 and the changelog
       entries for the version.
 
+## Release 0.10.0 (2026-12-30)
+
+Built from a fresh clone of this repository at the tagged commit.
+
+- [x] Unit tests: 719 tests, 0 failures (`./gradlew :app:testDebugUnitTest`).
+- [x] Device tests: 95 tests, 0 failed on Android 13 emulators (three shards).
+- [x] Screenshot baselines: `./gradlew :app:verifyRoborazziDebug` exit 0; the bars were
+      re-recorded and the pen palette is new.
+- [x] Release APK: versionCode 1000, versionName 0.10.0, signer certificate SHA-256
+      `ec65fe2ab22c2cb4760cfb9794b50ea6d3bb583e55a6d89f36300415f65da448`
+      (the same upload key as 0.9.2).
+- [x] Permissions in the APK: only `com.erdlabs.penpop.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`.
+- [x] Manifest: not debuggable, `allowBackup=false`, exported components
+      `SplashActivity` and `androidx.profileinstaller.ProfileInstallReceiver` only.
+- [x] PNG headers: 201 files, all `89 50 4e 47`.
+- [x] German and English strings match: `StringResourceParityTest` passes in the unit suite.
+- [x] Installed over the published 0.9.2 on an Android 13 emulator: the drawing made in
+      0.9.2 is still there, About shows "Version 0.10.0".
+- [x] `README.md`, `CHANGELOG.md`, `PRIVACY.md` and `HANDOFF.md` describe 0.10.0.
+- [x] Annotated tag `v0.10.0` on the commit that was built.
+- [x] The GitHub release carries the signed APK, `SHA256SUMS`, the licence texts and
+      the changelog entries for 0.10.0.
+
 ## Release 0.9.1 (2026-12-14)
 
 Fixes from the release QA of 0.9.0. Built from a fresh clone of this repository at

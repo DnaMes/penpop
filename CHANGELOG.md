@@ -10,6 +10,8 @@ file in this label, is in English.
 
 ## [Unreleased]
 
+## [0.10.0] — 2026-12-30
+
 ### Added
 
 - **Full screen with a pen palette.** Only the paper is on the screen. Hold the pen still and colours, brushes, tools, size, back and forward open right there. Full screen pins the app, and only a held button leaves it. It replaces "Lock paper". (#13)
