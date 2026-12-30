@@ -78,4 +78,18 @@ class SplashActivityTest {
         assertThat(controller.get().isFinishing).isFalse()
         assertThat(AppPreferences(app).erdlabsIntroShown).isTrue()
     }
+
+    /**
+     * The launcher can start the splash on top of a running app (its intent differs
+     * from the one the task was started with). Playing it there put a second
+     * drawing screen over the first, which looked like a restart (issue #12).
+     */
+    @Test
+    fun `on top of a running app the splash steps aside and starts nothing`() {
+        val controller = org.robolectric.Robolectric.buildActivity(SplashActivity::class.java)
+        org.robolectric.Shadows.shadowOf(controller.get()).setIsTaskRoot(false)
+        controller.create()
+        assertThat(controller.get().isFinishing).isTrue()
+        assertThat(org.robolectric.Shadows.shadowOf(controller.get()).nextStartedActivity).isNull()
+    }
 }

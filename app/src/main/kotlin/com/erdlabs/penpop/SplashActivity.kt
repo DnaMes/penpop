@@ -46,6 +46,14 @@ class SplashActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        // PenPop is already running below: the launcher started us on top of it
+        // because its intent differs from the task's first one. Going on would put
+        // a second drawing screen over the open picture, both saving to it.
+        if (!isTaskRoot) {
+            finish()
+            return
+        }
+
         val prefs = AppPreferences(this)
         val animationsOn =
             Settings.Global.getFloat(contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) > 0f
