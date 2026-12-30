@@ -342,6 +342,26 @@ class DrawingViewGestureOnDeviceTest {
     }
 
     @Test
+    fun aBatchedStrokeBackToItsStartIsNotAHold() {
+        var held = false
+        onMain {
+            view.isFullScreen = true
+            view.onHold = { _, _ -> held = true }
+            dispatch(event(MotionEvent.ACTION_DOWN, Pointer(1, 100f, 100f)))
+            val move = event(MotionEvent.ACTION_MOVE, Pointer(1, 180f, 100f))
+            move.addBatch(move.eventTime + 4, 100f, 100f, 1f, 1f, 0)
+            dispatch(move)
+        }
+        SystemClock.sleep(HOLD_MS + 200)
+        onMain {
+            dispatch(event(MotionEvent.ACTION_UP, Pointer(1, 100f, 100f)))
+            view.isFullScreen = false
+            view.onHold = null
+        }
+        assertThat(held).isFalse()
+    }
+
+    @Test
     fun holdingStillOutsideFullScreenStillDrawsADot() {
         val (held, ink) = hold(fullScreen = false)
         assertThat(held).isFalse()

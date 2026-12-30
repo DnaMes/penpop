@@ -626,7 +626,6 @@ private fun PaintScreen(
             onEnterFullScreen = {
                 commitPendingEdits()
                 isFullScreen = true
-                activity?.let { LockMode.pin(it) }
             },
         )
     }
@@ -900,6 +899,8 @@ private fun PaintScreen(
     }
 
     if (isFullScreen) {
+        // After a process kill full screen comes back, the system's pin may not.
+        LaunchedEffect(Unit) { activity?.let { LockMode.pin(it) } }
         // Back must not leave the picture; it is the second way to the palette.
         BackHandler { paletteAt = if (paletteAt == null) Offset.Zero else null }
         val closePalette = { paletteAt = null }

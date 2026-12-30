@@ -1058,10 +1058,14 @@ class DrawingView(context: Context) : FrameLayout(context) {
         // being mistaken for a stroke.
         if (handleViewportGesture(event)) return true
 
-        if (action == MotionEvent.ACTION_MOVE &&
-            kotlin.math.hypot(event.x - holdX, event.y - holdY) > holdSlop
-        ) {
-            removeCallbacks(hold)
+        // Batched samples count too: a quick stroke can end where it began.
+        if (action == MotionEvent.ACTION_MOVE) {
+            fun left(x: Float, y: Float) = kotlin.math.hypot(x - holdX, y - holdY) > holdSlop
+            if (left(event.x, event.y) ||
+                (0 until event.historySize).any { left(event.getHistoricalX(it), event.getHistoricalY(it)) }
+            ) {
+                removeCallbacks(hold)
+            }
         }
 
         if (action == MotionEvent.ACTION_DOWN) {

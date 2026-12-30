@@ -149,10 +149,10 @@ fun ToolRail(
 
     Column(
         modifier = Modifier
-            .width(railWidth)
             .fillMaxHeight()
             .background(MaterialTheme.colorScheme.surfaceVariant)
             .windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.End + WindowInsetsSides.Bottom))
+            .width(railWidth)
             // Kept as a safety net, not as the layout: on a screen shorter than
             // two columns need, scrolling is still better than an unreachable
             // control. The assertion that it does not engage at 411 dp is in

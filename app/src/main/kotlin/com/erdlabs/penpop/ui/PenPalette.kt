@@ -8,6 +8,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -129,8 +130,9 @@ fun PenPalette(
         ) {
             Column(
                 Modifier
-                    .width(CARD_WIDTH)
+                    .horizontalScroll(rememberScrollState()) // a split-screen window can be narrower
                     .verticalScroll(rememberScrollState())
+                    .width(CARD_WIDTH)
                     .padding(Dimens.GAP),
                 verticalArrangement = Arrangement.spacedBy(Dimens.GAP),
             ) {
